@@ -3814,16 +3814,30 @@ def serve_classroom_resource(resource_id):
 
 
 
+
 import threading, httpx, gradio as gr
-from fastapi import Request
-from fastapi.responses import Response
+try:
+    import spaces
+    gpu_decorator = spaces.GPU
+except Exception:
+    gpu_decorator = lambda fn: fn
+
+@gpu_decorator
+def keep_alive(x):
+    return 'FocusLearn API Running'
 
 threading.Thread(target=lambda: app.run(host='127.0.0.1', port=8000, debug=False), daemon=True).start()
 
 with gr.Blocks(title='FocusLearn API') as demo:
     gr.Markdown('# FocusLearn Backend API is Running')
+    btn = gr.Button('Status')
+    out = gr.Textbox()
+    btn.click(keep_alive, inputs=btn, outputs=out)
 
 fastapi_app = gr.routes.App.create_app(demo)
+
+from fastapi import Request
+from fastapi.responses import Response
 
 @fastapi_app.api_route('/api/{path:path}', methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
 async def proxy_api(path: str, request: Request):
@@ -3839,4 +3853,3 @@ async def proxy_api(path: str, request: Request):
 if __name__ == '__main__':
     import uvicorn
     uvicorn.run(fastapi_app, host='0.0.0.0', port=7860)
-
