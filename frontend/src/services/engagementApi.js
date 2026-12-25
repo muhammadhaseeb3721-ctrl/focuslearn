@@ -57,12 +57,12 @@
 // Lazy get API base URL to prevent blocking on module load
 const getApiBaseUrl = () => {
   if (typeof window === 'undefined') {
-    return 'http://localhost:8000' // Server-side fallback
+    return 'https://urhaseeb3721-focuslearn-api.hf.space' // Server-side fallback
   }
   // Use environment variable or default
   return (typeof process !== 'undefined' && process.env && process.env.REACT_APP_API_URL) 
     ? process.env.REACT_APP_API_URL 
-    : 'http://localhost:8000'
+    : 'https://urhaseeb3721-focuslearn-api.hf.space'
 }
 
 // Don't evaluate on module load - evaluate when function is called
@@ -219,4 +219,5 @@ export default {
   stopEngagementMonitoring,
   analyzeFrame,
 }
+
 
