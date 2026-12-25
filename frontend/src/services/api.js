@@ -22,7 +22,7 @@ const getApiBaseUrl = () => {
   if (typeof window === 'undefined') {
     return 'http://localhost:8000' // Server-side fallback
   }
-  return import.meta.env.VITE_API_URL || `${window.location.protocol}//${window.location.hostname}:8000`
+  return 'https://urhaseeb3721-focuslearn-api.hf.space' || `${window.location.protocol}//${window.location.hostname}:8000`
 }
 
 const getApiUrl = () => getApiBaseUrl()
@@ -699,4 +699,5 @@ export default {
   getSentimentTimeline,
   transformToSentimentTimeline,
 }
+
 
