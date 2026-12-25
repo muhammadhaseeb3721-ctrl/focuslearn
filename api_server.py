@@ -3818,7 +3818,9 @@ def serve_classroom_resource(resource_id):
 
 
 
+
 import gradio as gr
+from starlette.routing import Mount
 from a2wsgi import WSGIMiddleware
 
 try:
@@ -3838,8 +3840,8 @@ with gr.Blocks(title='FocusLearn API') as demo:
     btn.click(keep_alive, inputs=btn, outputs=out)
 
 if __name__ == '__main__':
-    app_launched = demo.launch(server_name='0.0.0.0', server_port=7860, prevent_thread_lock=True)
-    demo.app.mount('/api', WSGIMiddleware(app))
+    demo.launch(server_name='0.0.0.0', server_port=7860, prevent_thread_lock=True)
+    demo.app.router.routes.insert(0, Mount('/api', app=WSGIMiddleware(app)))
     import time
     while True:
         time.sleep(3600)
