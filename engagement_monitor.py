@@ -12,6 +12,14 @@ try:
 except ImportError:
     class _DummyPyAudio:
         paInt16 = 8
+        def PyAudio(self):
+            return self
+        def get_sample_size(self, fmt):
+            return 2
+        def open(self, *args, **kwargs):
+            raise RuntimeError('No hardware mic on cloud')
+        def terminate(self):
+            pass
     pyaudio = _DummyPyAudio()
 import wave
 import threading
@@ -667,4 +675,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
 
