@@ -3813,9 +3813,29 @@ def serve_classroom_resource(resource_id):
 
 
 
-import gradio as gr
+
+import threading, httpx, gradio as gr
+from fastapi import Request
+from fastapi.responses import Response
+
+threading.Thread(target=lambda: app.run(host='127.0.0.1', port=8000, debug=False), daemon=True).start()
+
 with gr.Blocks(title='FocusLearn API') as demo:
     gr.Markdown('# FocusLearn Backend API is Running')
-app = gr.mount_gradio_app(app, demo, path='/gradio')
+
+fastapi_app = gr.routes.App.create_app(demo)
+
+@fastapi_app.api_route('/api/{path:path}', methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
+async def proxy_api(path: str, request: Request):
+    async with httpx.AsyncClient(timeout=300.0) as client:
+        url = f'http://127.0.0{path}'
+        if request.url.query:
+            url += f'?{request.url.query}'
+        headers = {k: v for k, v in request.headers.items() if k.lower() != 'host'}
+        body = await request.body()
+        resp = await client.request(request.method, url, headers=headers, content=body)
+        return Response(content=resp.content, status_code=resp.status_code, headers=dict(resp.headers))
+
 if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=7860, debug=False)
+    import uvicorn
+    uvicorn.run(fastapi_app, host='0.0.0.0', port=7860)
