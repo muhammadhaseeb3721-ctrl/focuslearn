@@ -1,3 +1,8 @@
+---
+title: FocusLearn API
+sdk: gradio
+app_file: api_server.py
+---
 # FocusLearn
 
 FocusLearn provides lecture transcripts, engagement review, targeted practice
@@ -70,3 +75,4 @@ timestamps, notes, and transcript, or deleting a selected report.
 Teachers can permanently delete a mistakenly uploaded recorded video from its
 class resource list after confirming the action; its file and access link are
 removed. This control does not delete PDF notes.
+
