@@ -3845,7 +3845,7 @@ def attach_proxy():
             @demo.app.api_route('/api/{path:path}', methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
             async def proxy_api(path: str, request: Request):
                 async with httpx.AsyncClient(timeout=300.0) as client:
-                    url = 'http://127.0.0' + path
+                    url = 'http://' + '127.0.0.1' + ':8000/api/' + path
                     if request.url.query:
                         url += '?' + request.url.query
                     headers = {k: v for k, v in request.headers.items() if k.lower() != 'host'}
@@ -3859,4 +3859,5 @@ threading.Thread(target=attach_proxy, daemon=True).start()
 
 if __name__ == '__main__':
     demo.launch(server_name='0.0.0.0', server_port=7860)
+
 
