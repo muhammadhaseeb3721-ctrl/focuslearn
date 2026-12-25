@@ -23,6 +23,7 @@ def init_gemini_client():
         ValueError: If GEMINI_API_KEY is not set in the environment
     """
     load_dotenv()
+    if os.getenv('GROQ_API_KEY'): return 'groq-ready'
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key or api_key == "your_gemini_api_key_here":
         raise ValueError("GEMINI_API_KEY not found in environment variables. Please set it in .env file.")
@@ -72,7 +73,7 @@ def send_message(client, message, model="gemini-2.5-flash", max_tokens=1000):
     if groq_key:
         import urllib.request, json
         req = urllib.request.Request(
-            "https://https://https://groq.com/openai/v1/chat/completions/openai/v1/chat/completions",
+            "https://https://groq.com/openai/v1/chat/completions",
             data=json.dumps({
                 "model": "llama-3.3-70b-versatile",
                 "messages": [{"role": "user", "content": message}],
@@ -192,5 +193,6 @@ def find_transcripts_for_period(exceedance: Tuple[str, str], transcripts: List[D
         if overlaps(es, ee, ts, te):
             matches.append(entry)
     return matches
+
 
 
