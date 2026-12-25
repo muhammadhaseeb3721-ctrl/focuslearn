@@ -333,7 +333,7 @@ export const startEngagementSession = async (lectureName = 'Live Lecture') => {
   return apiCall('/api/engagement/start', {
     method: 'POST',
     body: JSON.stringify({ lecture_name: lectureName }),
-  }, 5000)
+  }, 30000)
 }
 
 /**
@@ -348,7 +348,7 @@ export const analyzeFrame = async (frameBlob, sessionId) => {
   formData.append('session_id', sessionId)
 
   const controller = new AbortController()
-  const timeoutId = setTimeout(() => controller.abort(), 15000)
+  const timeoutId = setTimeout(() => controller.abort(), 60000)
 
   try {
     const response = await fetch(`${getApiUrl()}/api/engagement/frame`, {
@@ -496,7 +496,7 @@ export const getCurrentEngagement = async (sessionId) => {
 export const getEngagementData = async (sessionId) => {
   return apiCall(`/api/engagement/data/${sessionId}`, {
     method: 'GET',
-  }, 5000)
+  }, 30000)
 }
 
 /**
@@ -592,7 +592,7 @@ export const askLectureQuestion = async (question, history = [], sessionId = nul
 export const getSentimentTimeline = async (sessionId) => {
   return apiCall(`/api/sentiment-timeline/${sessionId}`, {
     method: 'GET',
-  }, 5000)
+  }, 30000)
 }
 
 /**
@@ -699,5 +699,6 @@ export default {
   getSentimentTimeline,
   transformToSentimentTimeline,
 }
+
 
 
