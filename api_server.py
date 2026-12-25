@@ -3814,4 +3814,4 @@ def serve_classroom_resource(resource_id):
 if __name__ == '__main__':
     print("Starting FocusLearn API Server...")
     print("API will be available at http://localhost:8000")
-    app.run(host='0.0.0.0', port=8000, debug=os.getenv('FLASK_DEBUG') == '1')
+    app.run(host='0.0.0.0', port=int(os.getenv('PORT', 7860)), debug=os.getenv('FLASK_DEBUG') == '1')
