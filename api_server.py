@@ -3811,7 +3811,8 @@ def serve_classroom_resource(resource_id):
     )
 
 
-if __name__ == '__main__':
-    print("Starting FocusLearn API Server...")
-    print("API will be available at http://0.0.0.0:8000")
-    app.run(host='0.0.0.0', port=int(os.getenv('PORT', 7860)), debug=os.getenv('FLASK_DEBUG') == '1')
+
+# Hugging Face Gradio health UI + Flask API bridge
+import threading, gradio as gr
+threading.Thread(target=lambda: app.run(host='0.0.0.0', port=8000, debug=False), daemon=True).start()
+gr.Interface(fn=lambda x: 'FocusLearn API Running', inputs='text', outputs='text', title='FocusLearn API').launch(server_name='0.0.0.0', server_port=7860)
