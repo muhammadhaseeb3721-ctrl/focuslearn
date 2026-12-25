@@ -10,7 +10,9 @@ from pathlib import Path
 try:
     import pyaudio
 except ImportError:
-    pyaudio = None
+    class _DummyPyAudio:
+        paInt16 = 8
+    pyaudio = _DummyPyAudio()
 import wave
 import threading
 
@@ -665,3 +667,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
