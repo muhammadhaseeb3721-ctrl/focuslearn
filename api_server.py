@@ -3820,8 +3820,8 @@ def serve_classroom_resource(resource_id):
 
 
 
+
 import gradio as gr
-from starlette.routing import Mount
 from a2wsgi import WSGIMiddleware
 
 try:
@@ -3842,16 +3842,15 @@ with gr.Blocks(title='FocusLearn API') as demo:
 
 flask_asgi = WSGIMiddleware(app)
 
-async def api_prefix_wrapper(scope, receive, send):
-    if scope['type'] in ('http', 'websocket'):
-        scope = dict(scope)
-        scope['path'] = '/api' + scope.get('path', '')
-        scope['raw_path'] = b'/api' + scope.get('raw_path', b'')
-    await flask_asgi(scope, receive, send)
-
 if __name__ == '__main__':
-    demo.launch(server_name='0.0.0.0', server_port=7860, prevent_thread_lock=True)
-    demo.app.router.routes.insert(0, Mount('/api', app=api_prefix_wrapper))
+    demo.launch(server_name='0.0.0.0', server_port=7860, ssr_mode=False, prevent_thread_lock=True)
+    orig_call = demo.app.__call__
+    async def direct_api_call(scope, receive, send):
+        if scope.get('type') == 'http' and scope.get('path', '').startswith('/api'):
+            await flask_asgi(scope, receive, send)
+            return
+        await orig_call(scope, receive, send)
+    demo.app.__call__ = direct_api_call
     import time
     while True:
         time.sleep(3600)
