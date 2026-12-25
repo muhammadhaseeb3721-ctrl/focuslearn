@@ -11,3 +11,5 @@ deepface>=0.0.79
 
 
 spaces
+
+a2wsgi

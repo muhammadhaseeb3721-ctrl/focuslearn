@@ -3816,9 +3816,10 @@ def serve_classroom_resource(resource_id):
 
 
 
-import threading, httpx, gradio as gr
-from fastapi import Request
-from fastapi.responses import Response
+
+import gradio as gr
+from fastapi import FastAPI
+from a2wsgi import WSGIMiddleware
 
 try:
     import spaces
@@ -3830,34 +3831,16 @@ except Exception:
 def keep_alive(x):
     return 'FocusLearn API Running'
 
-threading.Thread(target=lambda: app.run(host='127.0.0.1', port=8000, debug=False), daemon=True).start()
-
 with gr.Blocks(title='FocusLearn API') as demo:
     gr.Markdown('# FocusLearn Backend API is Running')
     btn = gr.Button('Status')
     out = gr.Textbox()
     btn.click(keep_alive, inputs=btn, outputs=out)
 
-def attach_proxy():
-    import time
-    for _ in range(30):
-        if getattr(demo, 'app', None) is not None:
-            @demo.app.api_route('/api/{path:path}', methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
-            async def proxy_api(path: str, request: Request):
-                async with httpx.AsyncClient(timeout=300.0) as client:
-                    url = 'http://' + '127.0.0.1' + ':8000/api/' + path
-                    if request.url.query:
-                        url += '?' + request.url.query
-                    headers = {k: v for k, v in request.headers.items() if k.lower() != 'host'}
-                    body = await request.body()
-                    resp = await client.request(request.method, url, headers=headers, content=body)
-                    return Response(content=resp.content, status_code=resp.status_code, headers=dict(resp.headers))
-            break
-        time.sleep(0.5)
-
-threading.Thread(target=attach_proxy, daemon=True).start()
+main_app = FastAPI()
+main_app.mount('/api', WSGIMiddleware(app))
+main_app = gr.mount_gradio_app(main_app, demo, path='/')
 
 if __name__ == '__main__':
-    demo.launch(server_name='0.0.0.0', server_port=7860)
-
-
+    import uvicorn
+    uvicorn.run(main_app, host='0.0.0.0', port=7860)
