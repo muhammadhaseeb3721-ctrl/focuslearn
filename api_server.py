@@ -3821,7 +3821,9 @@ def serve_classroom_resource(resource_id):
 
 
 
+
 import gradio as gr
+from fastapi import FastAPI
 from a2wsgi import WSGIMiddleware
 
 try:
@@ -3841,16 +3843,15 @@ with gr.Blocks(title='FocusLearn API') as demo:
     btn.click(keep_alive, inputs=btn, outputs=out)
 
 flask_asgi = WSGIMiddleware(app)
+base_app = FastAPI()
+gradio_app = gr.mount_gradio_app(base_app, demo, path='/')
+
+async def root_router(scope, receive, send):
+    if scope.get('type') == 'http' and scope.get('path', '').startswith('/api'):
+        await flask_asgi(scope, receive, send)
+        return
+    await gradio_app(scope, receive, send)
 
 if __name__ == '__main__':
-    demo.launch(server_name='0.0.0.0', server_port=7860, ssr_mode=False, prevent_thread_lock=True)
-    orig_call = demo.app.__call__
-    async def direct_api_call(scope, receive, send):
-        if scope.get('type') == 'http' and scope.get('path', '').startswith('/api'):
-            await flask_asgi(scope, receive, send)
-            return
-        await orig_call(scope, receive, send)
-    demo.app.__call__ = direct_api_call
-    import time
-    while True:
-        time.sleep(3600)
+    import uvicorn
+    uvicorn.run(root_router, host='0.0.0.0', port=7860)
