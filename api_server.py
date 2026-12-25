@@ -637,9 +637,10 @@ def start_engagement():
         
         # Start recording
         monitor.start_recording()
-        audio_recording_started = try:
-            audio_recorder.start_recording()
+        try:
+            audio_recording_started = audio_recorder.start_recording()
         except Exception as audio_err:
+            audio_recording_started = False
             print('Cloud audio recorder skipped:', audio_err)
         
         # Store session data
@@ -3865,5 +3866,6 @@ if __name__ == '__main__':
         ssr_mode=False,
         app_kwargs={'middleware': [Middleware(FlaskApiMiddleware)]}
     )
+
 
 
