@@ -72,7 +72,7 @@ def send_message(client, message, model="gemini-2.5-flash", max_tokens=1000):
     if groq_key:
         import urllib.request, json
         req = urllib.request.Request(
-            "https://https://groq.com",
+            "https://https://https://groq.com/openai/v1/chat/completions/openai/v1/chat/completions",
             data=json.dumps({
                 "model": "llama-3.3-70b-versatile",
                 "messages": [{"role": "user", "content": message}],
@@ -192,4 +192,5 @@ def find_transcripts_for_period(exceedance: Tuple[str, str], transcripts: List[D
         if overlaps(es, ee, ts, te):
             matches.append(entry)
     return matches
+
 
