@@ -1,0 +1,414 @@
+.question-assistant {
+  width: 100%;
+}
+
+.qa-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid #ABABAB;
+}
+
+.qa-header h3 {
+  font-size: 1.5rem;
+  color: #2E2E2E;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.qa-header p {
+  font-size: 0.95rem;
+  color: #ABABAB;
+  margin: 0;
+}
+
+.qa-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+.chat-panel {
+  background: #ECECEC;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  border-left: 4px solid #A7CDB8;
+}
+
+.chat-header {
+  margin-bottom: 1rem;
+}
+
+.chat-header h4 {
+  font-size: 1.1rem;
+  color: #2E2E2E;
+  margin: 0;
+  font-weight: 600;
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.chat-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #ABABAB;
+  font-style: italic;
+}
+
+.chat-message {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 8px;
+}
+
+.user-message {
+  background: rgba(167, 205, 184, 0.2);
+  align-self: flex-end;
+  max-width: 80%;
+}
+
+.assistant-message {
+  background: #ECECEC;
+  align-self: flex-start;
+  max-width: 80%;
+}
+
+.message-role {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #A7CDB8;
+  text-transform: uppercase;
+}
+
+.assistant-message .message-role {
+  color: #ABABAB;
+}
+
+.message-content {
+  font-size: 0.9rem;
+  color: #2E2E2E;
+  line-height: 1.5;
+}
+
+.input-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.question-input {
+  width: 100%;
+  padding: 0.875rem;
+  border: 2px solid #ABABAB;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.3s;
+}
+
+.question-input:focus {
+  outline: none;
+  border-color: #A7CDB8;
+}
+
+.input-buttons {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.send-button,
+.summarize-button {
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+}
+
+.send-button {
+  background: linear-gradient(135deg, #A7CDB8 0%, #E8DF98 100%);
+  color: #2E2E2E;
+  box-shadow: 0 2px 8px rgba(167, 205, 184, 0.3);
+}
+
+.send-button:hover {
+  background: linear-gradient(135deg, #E8DF98 0%, #A7CDB8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(167, 205, 184, 0.4);
+}
+
+.summarize-button {
+  background: white;
+  color: #A7CDB8;
+  border: 2px solid #A7CDB8;
+}
+
+.summarize-button:hover:not(:disabled) {
+  background: #A7CDB8;
+  color: #2E2E2E;
+}
+
+.summarize-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.notepad-panel {
+  background: #ECECEC;
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  border-left: 4px solid #A7CDB8;
+}
+
+.notepad-header {
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.notepad-title-section {
+  flex: 1;
+  min-width: 200px;
+}
+
+.notepad-header h4 {
+  font-size: 1.1rem;
+  color: #2E2E2E;
+  margin: 0 0 0.25rem 0;
+  font-weight: 600;
+}
+
+.notepad-header p {
+  font-size: 0.85rem;
+  color: #ABABAB;
+  margin: 0;
+}
+
+.notepad-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.save-button,
+.export-button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.save-button {
+  background: linear-gradient(135deg, #A7CDB8 0%, #E8DF98 100%);
+  color: #2E2E2E;
+  box-shadow: 0 2px 8px rgba(167, 205, 184, 0.3);
+}
+
+.save-button:hover {
+  background: linear-gradient(135deg, #E8DF98 0%, #A7CDB8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(167, 205, 184, 0.4);
+}
+
+.export-button {
+  background: linear-gradient(135deg, #A7CDB8 0%, #E8DF98 100%);
+  color: #2E2E2E;
+  box-shadow: 0 2px 8px rgba(167, 205, 184, 0.3);
+  position: relative;
+}
+
+.export-button:hover {
+  background: linear-gradient(135deg, #E8DF98 0%, #A7CDB8 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(167, 205, 184, 0.4);
+}
+
+.save-status {
+  font-size: 0.85rem;
+  color: #A7CDB8;
+  font-weight: 600;
+  animation: fadeIn 0.3s;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.export-container {
+  position: relative;
+}
+
+.export-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 100;
+  min-width: 180px;
+  overflow: hidden;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.export-option {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: background 0.2s;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.export-option:last-child {
+  border-bottom: none;
+}
+
+.export-option:hover {
+  background: #ECECEC;
+}
+
+.notepad-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #ABABAB;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+}
+
+.notepad-items {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.notepad-item {
+  position: relative;
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  border: 1px solid #ABABAB;
+}
+
+.notepad-textarea {
+  width: 100%;
+  min-height: 60px;
+  padding: 0.75rem;
+  border: 1px solid #ABABAB;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: border-color 0.3s;
+}
+
+.notepad-textarea:focus {
+  outline: none;
+  border-color: #A7CDB8;
+}
+
+.delete-note-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: #ABABAB;
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.delete-note-button:hover {
+  background: #d32f2f;
+  transform: scale(1.1);
+}
+
+@media (max-width: 1024px) {
+  .qa-content {
+    grid-template-columns: 1fr;
+  }
+
+  .chat-panel,
+  .notepad-panel {
+    height: 500px;
+  }
+}
+
+@media (max-width: 768px) {
+  .chat-panel,
+  .notepad-panel {
+    height: 400px;
+    padding: 1rem;
+  }
+
+  .user-message,
+  .assistant-message {
+    max-width: 90%;
+  }
+
+  .input-buttons {
+    flex-direction: column;
+  }
+}
+

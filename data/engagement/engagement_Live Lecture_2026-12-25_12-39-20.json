@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "lecture_name": "Live Lecture",
+    "start_time": "2026-12-25T12:39:20.272675",
+    "end_time": "2026-12-25T12:40:15.146690",
+    "duration_seconds": 54.9,
+    "total_data_points": 58,
+    "audio_file": "uploaded_14110646-032e-45bb-9fd1-af94b669911b.webm",
+    "student_id": null,
+    "course": null
+  },
+  "engagement_timeline": [
+    {
+      "timestamp": "2026-12-25T12:39:20.969900",
+      "elapsed_seconds": 0.0,
+      "scores": {
+        "concentrated": 

@@ -1,0 +1,2026 @@
+{
+  "metadata": {
+    "lecture_name": "Live Lecture",
+    "start_time": "2026-12-25T16:52:56.591749",
+    "end_time": "2026-12-25T17:38:43.622502",
+    "duration_seconds": 2747.0,
+    "total_data_points": 200,
+    "audio_file": "uploaded_a37ba2a6-fd0b-46b6-9bbb-3a8d773e1a36.webm",
+    "student_id": null,
+    "course": null
+  },
+  "engagement_timeline": [
+    {
+      "timestamp": "2026-12-25T17:33:32.517881",
+      "elapsed_seconds": 0.0,
+      "scores": {
+        "concentrated": 0.13,
+        "engaged": 0.21,
+        "confused": 1.94,
+        "bored": 31.85
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:33.471628",
+      "elapsed_seconds": 1.0,
+      "scores": {
+        "concentrated": 0.02,
+        "engaged": 0.02,
+        "confused": 1.05,
+        "bored": 30.66
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:34.977998",
+      "elapsed_seconds": 2.5,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.02,
+        "confused": 0.59,
+        "bored": 30.22
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:36.770107",
+      "elapsed_seconds": 4.3,
+      "scores": {
+        "concentrated": 0.06,
+        "engaged": 0.13,
+        "confused": 0.96,
+        "bored": 30.9
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:38.264003",
+      "elapsed_seconds": 5.7,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.03,
+        "confused": 0.22,
+        "bored": 30.19
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:39.746771",
+      "elapsed_seconds": 7.2,
+      "scores": {
+        "concentrated": 0.15,
+        "engaged": 0.3,
+        "confused": 2.14,
+        "bored": 32.02
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:40.982202",
+      "elapsed_seconds": 8.5,
+      "scores": {
+        "concentrated": 0.02,
+        "engaged": 0.04,
+        "confused": 0.46,
+        "bored": 30.28
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:42.870907",
+      "elapsed_seconds": 10.4,
+      "scores": {
+        "concentrated": 0.72,
+        "engaged": 0.04,
+        "confused": 31.91,
+        "bored": 61.57
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:44.489464",
+      "elapsed_seconds": 12.0,
+      "scores": {
+        "concentrated": 0.73,
+        "engaged": 1.67,
+        "confused": 39.06,
+        "bored": 18.44
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:45.862615",
+      "elapsed_seconds": 13.3,
+      "scores": {
+        "concentrated": 0.1,
+        "engaged": 0.23,
+        "confused": 6.47,
+        "bored": 28.73
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:47.749200",
+      "elapsed_seconds": 15.2,
+      "scores": {
+        "concentrated": 0.14,
+        "engaged": 0.21,
+        "confused": 4.87,
+        "bored": 32.59
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:48.518278",
+      "elapsed_seconds": 16.0,
+      "scores": {
+        "concentrated": 0.06,
+        "engaged": 0.13,
+        "confused": 1.5,
+        "bored": 30.11
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:50.330993",
+      "elapsed_seconds": 17.8,
+      "scores": {
+        "concentrated": 0.06,
+        "engaged": 0.13,
+        "confused": 1.98,
+        "bored": 30.09
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:51.446827",
+      "elapsed_seconds": 18.9,
+      "scores": {
+        "concentrated": 0.47,
+        "engaged": 1.25,
+        "confused": 6.76,
+        "bored": 28.39
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:53.239974",
+      "elapsed_seconds": 20.7,
+      "scores": {
+        "concentrated": 1.04,
+        "engaged": 2.71,
+        "confused": 4.99,
+        "bored": 28.46
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:54.764515",
+      "elapsed_seconds": 22.2,
+      "scores": {
+        "concentrated": 1.45,
+        "engaged": 3.84,
+        "confused": 9.01,
+        "bored": 27.81
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:56.370344",
+      "elapsed_seconds": 23.9,
+      "scores": {
+        "concentrated": 0.62,
+        "engaged": 1.44,
+        "confused": 3.69,
+        "bored": 29.27
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:57.448906",
+      "elapsed_seconds": 24.9,
+      "scores": {
+        "concentrated": 1.01,
+        "engaged": 2.5,
+        "confused": 5.46,
+        "bored": 28.48
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:33:59.292984",
+      "elapsed_seconds": 26.8,
+      "scores": {
+        "concentrated": 0.64,
+        "engaged": 1.44,
+        "confused": 5.62,
+        "bored": 29.27
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:00.483099",
+      "elapsed_seconds": 28.0,
+      "scores": {
+        "concentrated": 0.91,
+        "engaged": 2.47,
+        "confused": 16.11,
+        "bored": 26.21
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:02.698004",
+      "elapsed_seconds": 30.2,
+      "scores": {
+        "concentrated": 1.89,
+        "engaged": 4.58,
+        "confused": 19.45,
+        "bored": 26.05
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:03.473454",
+      "elapsed_seconds": 31.0,
+      "scores": {
+        "concentrated": 0.61,
+        "engaged": 1.26,
+        "confused": 3.27,
+        "bored": 29.78
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:04.981006",
+      "elapsed_seconds": 32.5,
+      "scores": {
+        "concentrated": 11.58,
+        "engaged": 23.19,
+        "confused": 11.12,
+        "bored": 29.65
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:07.040090",
+      "elapsed_seconds": 34.5,
+      "scores": {
+        "concentrated": 9.44,
+        "engaged": 18.91,
+        "confused": 21.44,
+        "bored": 39.45
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:08.289089",
+      "elapsed_seconds": 35.8,
+      "scores": {
+        "concentrated": 4.16,
+        "engaged": 8.47,
+        "confused": 18.4,
+        "bored": 31.65
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:09.784111",
+      "elapsed_seconds": 37.3,
+      "scores": {
+        "concentrated": 11.55,
+        "engaged": 23.3,
+        "confused": 6.06,
+        "bored": 25.12
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:11.174233",
+      "elapsed_seconds": 38.7,
+      "scores": {
+        "concentrated": 7.5,
+        "engaged": 15.39,
+        "confused": 9.63,
+        "bored": 27.68
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:12.775071",
+      "elapsed_seconds": 40.3,
+      "scores": {
+        "concentrated": 0.48,
+        "engaged": 1.04,
+        "confused": 9.08,
+        "bored": 31.92
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:14.254210",
+      "elapsed_seconds": 41.7,
+      "scores": {
+        "concentrated": 0.8,
+        "engaged": 1.71,
+        "confused": 12.33,
+        "bored": 29.77
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:15.430878",
+      "elapsed_seconds": 42.9,
+      "scores": {
+        "concentrated": 0.48,
+        "engaged": 0.96,
+        "confused": 5.47,
+        "bored": 30.52
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:17.280044",
+      "elapsed_seconds": 44.8,
+      "scores": {
+        "concentrated": 0.91,
+        "engaged": 1.91,
+        "confused": 15.83,
+        "bored": 29.97
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:18.436219",
+      "elapsed_seconds": 45.9,
+      "scores": {
+        "concentrated": 0.8,
+        "engaged": 1.65,
+        "confused": 9.36,
+        "bored": 31.21
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:20.334496",
+      "elapsed_seconds": 47.8,
+      "scores": {
+        "concentrated": 0.55,
+        "engaged": 1.11,
+        "confused": 9.37,
+        "bored": 31.35
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:21.457468",
+      "elapsed_seconds": 48.9,
+      "scores": {
+        "concentrated": 0.47,
+        "engaged": 0.98,
+        "confused": 11.44,
+        "bored": 31.38
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:23.254552",
+      "elapsed_seconds": 50.7,
+      "scores": {
+        "concentrated": 0.19,
+        "engaged": 0.39,
+        "confused": 20.43,
+        "bored": 35.7
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:24.725928",
+      "elapsed_seconds": 52.2,
+      "scores": {
+        "concentrated": 0.31,
+        "engaged": 0.64,
+        "confused": 9.44,
+        "bored": 32.38
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:26.292614",
+      "elapsed_seconds": 53.8,
+      "scores": {
+        "concentrated": 1.53,
+        "engaged": 3.07,
+        "confused": 6.17,
+        "bored": 31.28
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:27.540228",
+      "elapsed_seconds": 55.0,
+      "scores": {
+        "concentrated": 1.23,
+        "engaged": 2.46,
+        "confused": 8.09,
+        "bored": 32.48
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:29.345232",
+      "elapsed_seconds": 56.8,
+      "scores": {
+        "concentrated": 1.48,
+        "engaged": 2.95,
+        "confused": 7.09,
+        "bored": 31.84
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:30.473079",
+      "elapsed_seconds": 58.0,
+      "scores": {
+        "concentrated": 2.52,
+        "engaged": 5.08,
+        "confused": 4.41,
+        "bored": 29.33
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:32.599519",
+      "elapsed_seconds": 60.1,
+      "scores": {
+        "concentrated": 1.2,
+        "engaged": 2.44,
+        "confused": 5.97,
+        "bored": 30.4
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:33.456901",
+      "elapsed_seconds": 60.9,
+      "scores": {
+        "concentrated": 2.05,
+        "engaged": 4.27,
+        "confused": 14.01,
+        "bored": 30.41
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:34.959737",
+      "elapsed_seconds": 62.4,
+      "scores": {
+        "concentrated": 0.86,
+        "engaged": 1.82,
+        "confused": 11.96,
+        "bored": 30.11
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:36.811194",
+      "elapsed_seconds": 64.3,
+      "scores": {
+        "concentrated": 0.15,
+        "engaged": 0.37,
+        "confused": 24.53,
+        "bored": 25.49
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:38.362000",
+      "elapsed_seconds": 65.8,
+      "scores": {
+        "concentrated": 0.44,
+        "engaged": 0.86,
+        "confused": 15.08,
+        "bored": 25.98
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:39.750863",
+      "elapsed_seconds": 67.2,
+      "scores": {
+        "concentrated": 1.18,
+        "engaged": 2.12,
+        "confused": 7.04,
+        "bored": 27.64
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:41.014484",
+      "elapsed_seconds": 68.5,
+      "scores": {
+        "concentrated": 0.23,
+        "engaged": 0.23,
+        "confused": 2.55,
+        "bored": 30.2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:42.782499",
+      "elapsed_seconds": 70.3,
+      "scores": {
+        "concentrated": 0.72,
+        "engaged": 1.48,
+        "confused": 5.91,
+        "bored": 28.29
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:44.293625",
+      "elapsed_seconds": 71.8,
+      "scores": {
+        "concentrated": 1.2,
+        "engaged": 1.2,
+        "confused": 6.06,
+        "bored": 28.44
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:45.470247",
+      "elapsed_seconds": 73.0,
+      "scores": {
+        "concentrated": 0.72,
+        "engaged": 0.41,
+        "confused": 14.61,
+        "bored": 28.4
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:47.294367",
+      "elapsed_seconds": 74.8,
+      "scores": {
+        "concentrated": 0.39,
+        "engaged": 0.6,
+        "confused": 46.8,
+        "bored": 23.99
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:48.444497",
+      "elapsed_seconds": 75.9,
+      "scores": {
+        "concentrated": 0.22,
+        "engaged": 0.24,
+        "confused": 33.71,
+        "bored": 25.32
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:50.307544",
+      "elapsed_seconds": 77.8,
+      "scores": {
+        "concentrated": 0.73,
+        "engaged": 0.54,
+        "confused": 34.44,
+        "bored": 29.61
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:51.555590",
+      "elapsed_seconds": 79.0,
+      "scores": {
+        "concentrated": 0.6,
+        "engaged": 0.66,
+        "confused": 44.28,
+        "bored": 24.71
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:53.270113",
+      "elapsed_seconds": 80.8,
+      "scores": {
+        "concentrated": 0.26,
+        "engaged": 0.26,
+        "confused": 25.54,
+        "bored": 28.26
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:54.769546",
+      "elapsed_seconds": 82.3,
+      "scores": {
+        "concentrated": 0.72,
+        "engaged": 0.45,
+        "confused": 27.03,
+        "bored": 28.8
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:56.342078",
+      "elapsed_seconds": 83.8,
+      "scores": {
+        "concentrated": 0.62,
+        "engaged": 0.37,
+        "confused": 21.27,
+        "bored": 29.54
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:57.460379",
+      "elapsed_seconds": 84.9,
+      "scores": {
+        "concentrated": 0.57,
+        "engaged": 0.23,
+        "confused": 7.79,
+        "bored": 30.57
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:34:59.274364",
+      "elapsed_seconds": 86.8,
+      "scores": {
+        "concentrated": 0.49,
+        "engaged": 0.25,
+        "confused": 4.12,
+        "bored": 30.07
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:00.462629",
+      "elapsed_seconds": 87.9,
+      "scores": {
+        "concentrated": 0.55,
+        "engaged": 0.21,
+        "confused": 14.9,
+        "bored": 30.66
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:02.660867",
+      "elapsed_seconds": 90.1,
+      "scores": {
+        "concentrated": 0.32,
+        "engaged": 0.22,
+        "confused": 3.19,
+        "bored": 29.99
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:03.510564",
+      "elapsed_seconds": 91.0,
+      "scores": {
+        "concentrated": 0.21,
+        "engaged": 0.16,
+        "confused": 4.74,
+        "bored": 29.83
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:05.025546",
+      "elapsed_seconds": 92.5,
+      "scores": {
+        "concentrated": 0.27,
+        "engaged": 0.19,
+        "confused": 3.49,
+        "bored": 29.85
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:06.765934",
+      "elapsed_seconds": 94.2,
+      "scores": {
+        "concentrated": 0.07,
+        "engaged": 0.11,
+        "confused": 30.89,
+        "bored": 25.84
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:08.275497",
+      "elapsed_seconds": 95.8,
+      "scores": {
+        "concentrated": 0.16,
+        "engaged": 0.2,
+        "confused": 18.95,
+        "bored": 29.39
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:09.738929",
+      "elapsed_seconds": 97.2,
+      "scores": {
+        "concentrated": 0.12,
+        "engaged": 0.13,
+        "confused": 5.22,
+        "bored": 30.06
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:11.014748",
+      "elapsed_seconds": 98.5,
+      "scores": {
+        "concentrated": 0.07,
+        "engaged": 0.1,
+        "confused": 7.28,
+        "bored": 29.72
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:12.769520",
+      "elapsed_seconds": 100.3,
+      "scores": {
+        "concentrated": 0.1,
+        "engaged": 0.15,
+        "confused": 7.06,
+        "bored": 29.81
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:14.476299",
+      "elapsed_seconds": 102.0,
+      "scores": {
+        "concentrated": 0.1,
+        "engaged": 0.1,
+        "confused": 6.58,
+        "bored": 29.64
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:15.481947",
+      "elapsed_seconds": 103.0,
+      "scores": {
+        "concentrated": 0.04,
+        "engaged": 0.07,
+        "confused": 5.22,
+        "bored": 30.13
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:17.334244",
+      "elapsed_seconds": 104.8,
+      "scores": {
+        "concentrated": 0.07,
+        "engaged": 0.05,
+        "confused": 8.06,
+        "bored": 30.51
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:18.451663",
+      "elapsed_seconds": 105.9,
+      "scores": {
+        "concentrated": 0.27,
+        "engaged": 0.66,
+        "confused": 13.58,
+        "bored": 28.18
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:20.358474",
+      "elapsed_seconds": 107.8,
+      "scores": {
+        "concentrated": 0.29,
+        "engaged": 0.55,
+        "confused": 12.56,
+        "bored": 31.76
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:21.746491",
+      "elapsed_seconds": 109.2,
+      "scores": {
+        "concentrated": 0.09,
+        "engaged": 0.18,
+        "confused": 2.03,
+        "bored": 31.39
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:23.281554",
+      "elapsed_seconds": 110.8,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.02,
+        "confused": 1.85,
+        "bored": 31.42
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:24.775076",
+      "elapsed_seconds": 112.3,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.01,
+        "confused": 1.82,
+        "bored": 31.48
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:26.327155",
+      "elapsed_seconds": 113.8,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.01,
+        "confused": 0.71,
+        "bored": 30.54
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:27.497085",
+      "elapsed_seconds": 115.0,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.01,
+        "confused": 0.71,
+        "bored": 30.56
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:29.284279",
+      "elapsed_seconds": 116.8,
+      "scores": {
+        "concentrated": 1.53,
+        "engaged": 0.08,
+        "confused": 6.27,
+        "bored": 34.11
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:30.479253",
+      "elapsed_seconds": 118.0,
+      "scores": {
+        "concentrated": 0.13,
+        "engaged": 0.08,
+        "confused": 1.99,
+        "bored": 29.84
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:32.544496",
+      "elapsed_seconds": 120.0,
+      "scores": {
+        "concentrated": 0.14,
+        "engaged": 0.07,
+        "confused": 2.53,
+        "bored": 30.73
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:33.504511",
+      "elapsed_seconds": 121.0,
+      "scores": {
+        "concentrated": 3.24,
+        "engaged": 7.52,
+        "confused": 57.98,
+        "bored": 11.56
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:35.010531",
+      "elapsed_seconds": 122.5,
+      "scores": {
+        "concentrated": 0.74,
+        "engaged": 0.66,
+        "confused": 2.89,
+        "bored": 30.73
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:36.816175",
+      "elapsed_seconds": 124.3,
+      "scores": {
+        "concentrated": 1.97,
+        "engaged": 1.59,
+        "confused": 5.31,
+        "bored": 31.48
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:38.271592",
+      "elapsed_seconds": 125.8,
+      "scores": {
+        "concentrated": 1.94,
+        "engaged": 1.97,
+        "confused": 6.93,
+        "bored": 30.17
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:39.757810",
+      "elapsed_seconds": 127.2,
+      "scores": {
+        "concentrated": 3.1,
+        "engaged": 5.46,
+        "confused": 7.7,
+        "bored": 30.25
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:40.990777",
+      "elapsed_seconds": 128.5,
+      "scores": {
+        "concentrated": 3.72,
+        "engaged": 6.35,
+        "confused": 12.17,
+        "bored": 30.01
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:44.738097",
+      "elapsed_seconds": 132.2,
+      "scores": {
+        "concentrated": 1.67,
+        "engaged": 0.54,
+        "confused": 7.03,
+        "bored": 32.96
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:46.846413",
+      "elapsed_seconds": 134.3,
+      "scores": {
+        "concentrated": 0.51,
+        "engaged": 1.04,
+        "confused": 83.42,
+        "bored": 8.62
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:48.489366",
+      "elapsed_seconds": 136.0,
+      "scores": {
+        "concentrated": 0.56,
+        "engaged": 0.92,
+        "confused": 18.12,
+        "bored": 30.2
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:50.501925",
+      "elapsed_seconds": 138.0,
+      "scores": {
+        "concentrated": 3.33,
+        "engaged": 6.36,
+        "confused": 32.41,
+        "bored": 27.03
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:51.479919",
+      "elapsed_seconds": 139.0,
+      "scores": {
+        "concentrated": 0.91,
+        "engaged": 1.53,
+        "confused": 10.55,
+        "bored": 30.1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:53.261367",
+      "elapsed_seconds": 140.7,
+      "scores": {
+        "concentrated": 2.92,
+        "engaged": 4.46,
+        "confused": 11.66,
+        "bored": 29.67
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:54.808556",
+      "elapsed_seconds": 142.3,
+      "scores": {
+        "concentrated": 2.29,
+        "engaged": 2.34,
+        "confused": 13.51,
+        "bored": 31.18
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:56.263652",
+      "elapsed_seconds": 143.7,
+      "scores": {
+        "concentrated": 1.44,
+        "engaged": 1.01,
+        "confused": 5.61,
+        "bored": 31.22
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:57.510369",
+      "elapsed_seconds": 145.0,
+      "scores": {
+        "concentrated": 1.41,
+        "engaged": 1.0,
+        "confused": 5.35,
+        "bored": 31.26
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:35:59.298846",
+      "elapsed_seconds": 146.8,
+      "scores": {
+        "concentrated": 29.71,
+        "engaged": 59.61,
+        "confused": 39.4,
+        "bored": 1.63
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:00.443456",
+      "elapsed_seconds": 147.9,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.01,
+        "confused": 98.72,
+        "bored": 0.8
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:02.604240",
+      "elapsed_seconds": 150.1,
+      "scores": {
+        "concentrated": 0.13,
+        "engaged": 0.0,
+        "confused": 97.4,
+        "bored": 0.75
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:03.447361",
+      "elapsed_seconds": 150.9,
+      "scores": {
+        "concentrated": 44.21,
+        "engaged": 2.15,
+        "confused": 33.58,
+        "bored": 6.35
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:04.956557",
+      "elapsed_seconds": 152.4,
+      "scores": {
+        "concentrated": 46.81,
+        "engaged": 0.27,
+        "confused": 40.99,
+        "bored": 3.82
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:06.844264",
+      "elapsed_seconds": 154.3,
+      "scores": {
+        "concentrated": 99.97,
+        "engaged": 0.0,
+        "confused": 0.02,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:08.271019",
+      "elapsed_seconds": 155.8,
+      "scores": {
+        "concentrated": 99.96,
+        "engaged": 0.0,
+        "confused": 0.02,
+        "bored": 0.01
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:10.005984",
+      "elapsed_seconds": 157.5,
+      "scores": {
+        "concentrated": 99.99,
+        "engaged": 0.0,
+        "confused": 0.01,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:11.036499",
+      "elapsed_seconds": 158.5,
+      "scores": {
+        "concentrated": 99.96,
+        "engaged": 0.0,
+        "confused": 0.04,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:12.854493",
+      "elapsed_seconds": 160.3,
+      "scores": {
+        "concentrated": 99.89,
+        "engaged": 0.01,
+        "confused": 0.1,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:14.246434",
+      "elapsed_seconds": 161.7,
+      "scores": {
+        "concentrated": 71.52,
+        "engaged": 0.0,
+        "confused": 27.12,
+        "bored": 0.41
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:15.452610",
+      "elapsed_seconds": 162.9,
+      "scores": {
+        "concentrated": 0.81,
+        "engaged": 0.0,
+        "confused": 6.09,
+        "bored": 27.93
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:17.398329",
+      "elapsed_seconds": 164.9,
+      "scores": {
+        "concentrated": 0.03,
+        "engaged": 0.0,
+        "confused": 0.25,
+        "bored": 29.91
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:18.598506",
+      "elapsed_seconds": 166.1,
+      "scores": {
+        "concentrated": 0.0,
+        "engaged": 0.0,
+        "confused": 12.02,
+        "bored": 26.39
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:20.392339",
+      "elapsed_seconds": 167.9,
+      "scores": {
+        "concentrated": 0.3,
+        "engaged": 0.14,
+        "confused": 97.17,
+        "bored": 0.74
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:21.592508",
+      "elapsed_seconds": 169.1,
+      "scores": {
+        "concentrated": 0.0,
+        "engaged": 0.0,
+        "confused": 0.0,
+        "bored": 30.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:23.300861",
+      "elapsed_seconds": 170.8,
+      "scores": {
+        "concentrated": 0.0,
+        "engaged": 0.0,
+        "confused": 0.01,
+        "bored": 30.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:24.756527",
+      "elapsed_seconds": 172.2,
+      "scores": {
+        "concentrated": 0.01,
+        "engaged": 0.01,
+        "confused": 0.51,
+        "bored": 29.84
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:26.280596",
+      "elapsed_seconds": 173.8,
+      "scores": {
+        "concentrated": 100.0,
+        "engaged": 0.0,
+        "confused": 0.0,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:27.621448",
+      "elapsed_seconds": 175.1,
+      "scores": {
+        "concentrated": 99.74,
+        "engaged": 0.16,
+        "confused": 0.18,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:29.602499",
+      "elapsed_seconds": 177.1,
+      "scores": {
+        "concentrated": 100.0,
+        "engaged": 0.0,
+        "confused": 0.0,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:30.710481",
+      "elapsed_seconds": 178.2,
+      "scores": {
+        "concentrated": 99.98,
+        "engaged": 0.01,
+        "confused": 0.01,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:32.624836",
+      "elapsed_seconds": 180.1,
+      "scores": {
+        "concentrated": 97.02,
+        "engaged": 0.01,
+        "confused": 1.35,
+        "bored": 2.18
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:33.472627",
+      "elapsed_seconds": 181.0,
+      "scores": {
+        "concentrated": 100.0,
+        "engaged": 0.0,
+        "confused": 0.0,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:34.976495",
+      "elapsed_seconds": 182.5,
+      "scores": {
+        "concentrated": 99.89,
+        "engaged": 0.07,
+        "confused": 0.08,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:37.015205",
+      "elapsed_seconds": 184.5,
+      "scores": {
+        "concentrated": 99.9,
+        "engaged": 0.07,
+        "confused": 0.06,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:38.276298",
+      "elapsed_seconds": 185.8,
+      "scores": {
+        "concentrated": 99.99,
+        "engaged": 0.01,
+        "confused": 0.0,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:39.761491",
+      "elapsed_seconds": 187.2,
+      "scores": {
+        "concentrated": 100.0,
+        "engaged": 0.01,
+        "confused": 0.0,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:40.933528",
+      "elapsed_seconds": 188.4,
+      "scores": {
+        "concentrated": 97.16,
+        "engaged": 1.93,
+        "confused": 1.79,
+        "bored": 0.13
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:42.777855",
+      "elapsed_seconds": 190.3,
+      "scores": {
+        "concentrated": 99.81,
+        "engaged": 0.02,
+        "confused": 0.12,
+        "bored": 0.09
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:44.264580",
+      "elapsed_seconds": 191.7,
+      "scores": {
+        "concentrated": 99.98,
+        "engaged": 0.01,
+        "confused": 0.01,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:45.436506",
+      "elapsed_seconds": 192.9,
+      "scores": {
+        "concentrated": 3.95,
+        "engaged": 57.23,
+        "confused": 67.44,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:47.880641",
+      "elapsed_seconds": 195.4,
+      "scores": {
+        "concentrated": 98.17,
+        "engaged": 1.01,
+        "confused": 1.3,
+        "bored": 0.04
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:48.501755",
+      "elapsed_seconds": 196.0,
+      "scores": {
+        "concentrated": 72.19,
+        "engaged": 15.54,
+        "confused": 20.03,
+        "bored": 0.02
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:50.320955",
+      "elapsed_seconds": 197.8,
+      "scores": {
+        "concentrated": 99.84,
+        "engaged": 0.08,
+        "confused": 0.1,
+        "bored": 0.02
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:51.471226",
+      "elapsed_seconds": 199.0,
+      "scores": {
+        "concentrated": 95.6,
+        "engaged": 2.26,
+        "confused": 3.24,
+        "bored": 0.05
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:53.279243",
+      "elapsed_seconds": 200.8,
+      "scores": {
+        "concentrated": 99.96,
+        "engaged": 0.03,
+        "confused": 0.02,
+        "bored": 0.01
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:54.723573",
+      "elapsed_seconds": 202.2,
+      "scores": {
+        "concentrated": 99.98,
+        "engaged": 0.01,
+        "confused": 0.01,
+        "bored": 0.01
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:56.251211",
+      "elapsed_seconds": 203.7,
+      "scores": {
+        "concentrated": 98.83,
+        "engaged": 2.18,
+        "confused": 0.07,
+        "bored": 0.02
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:57.483410",
+      "elapsed_seconds": 205.0,
+      "scores": {
+        "concentrated": 68.35,
+        "engaged": 16.93,
+        "confused": 23.12,
+        "bored": 0.11
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:36:59.251367",
+      "elapsed_seconds": 206.7,
+      "scores": {
+        "concentrated": 95.77,
+        "engaged": 0.28,
+        "confused": 1.13,
+        "bored": 2.36
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:00.459189",
+      "elapsed_seconds": 207.9,
+      "scores": {
+        "concentrated": 19.51,
+        "engaged": 0.0,
+        "confused": 39.72,
+        "bored": 63.87
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:02.618020",
+      "elapsed_seconds": 210.1,
+      "scores": {
+        "concentrated": 0.47,
+        "engaged": 0.27,
+        "confused": 52.46,
+        "bored": 75.1
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:03.462188",
+      "elapsed_seconds": 210.9,
+      "scores": {
+        "concentrated": 0.6,
+        "engaged": 0.0,
+        "confused": 49.98,
+        "bored": 79.07
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:05.490992",
+      "elapsed_seconds": 213.0,
+      "scores": {
+        "concentrated": 93.25,
+        "engaged": 0.95,
+        "confused": 3.13,
+        "bored": 5.01
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:06.902902",
+      "elapsed_seconds": 214.4,
+      "scores": {
+        "concentrated": 98.92,
+        "engaged": 0.57,
+        "confused": 0.64,
+        "bored": 0.25
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:08.345343",
+      "elapsed_seconds": 215.8,
+      "scores": {
+        "concentrated": 97.17,
+        "engaged": 5.11,
+        "confused": 0.21,
+        "bored": 0.09
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:09.927078",
+      "elapsed_seconds": 217.4,
+      "scores": {
+        "concentrated": 95.6,
+        "engaged": 0.4,
+        "confused": 2.42,
+        "bored": 2.85
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:11.290521",
+      "elapsed_seconds": 218.8,
+      "scores": {
+        "concentrated": 93.99,
+        "engaged": 1.6,
+        "confused": 2.99,
+        "bored": 3.56
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:13.611903",
+      "elapsed_seconds": 221.1,
+      "scores": {
+        "concentrated": 90.94,
+        "engaged": 0.14,
+        "confused": 5.44,
+        "bored": 5.68
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:14.021833",
+      "elapsed_seconds": 221.5,
+      "scores": {
+        "concentrated": 94.18,
+        "engaged": 0.62,
+        "confused": 3.31,
+        "bored": 3.52
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:15.541668",
+      "elapsed_seconds": 223.0,
+      "scores": {
+        "concentrated": 85.11,
+        "engaged": 0.02,
+        "confused": 7.73,
+        "bored": 11.44
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:17.247547",
+      "elapsed_seconds": 224.7,
+      "scores": {
+        "concentrated": 89.4,
+        "engaged": 0.11,
+        "confused": 5.53,
+        "bored": 8.02
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:18.759726",
+      "elapsed_seconds": 226.2,
+      "scores": {
+        "concentrated": 31.88,
+        "engaged": 0.02,
+        "confused": 23.43,
+        "bored": 37.46
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:20.236387",
+      "elapsed_seconds": 227.7,
+      "scores": {
+        "concentrated": 10.4,
+        "engaged": 0.24,
+        "confused": 45.51,
+        "bored": 33.87
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:21.446587",
+      "elapsed_seconds": 228.9,
+      "scores": {
+        "concentrated": 87.59,
+        "engaged": 0.0,
+        "confused": 6.44,
+        "bored": 9.56
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:23.396915",
+      "elapsed_seconds": 230.9,
+      "scores": {
+        "concentrated": 76.82,
+        "engaged": 0.0,
+        "confused": 12.25,
+        "bored": 17.49
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:24.774339",
+      "elapsed_seconds": 232.3,
+      "scores": {
+        "concentrated": 80.52,
+        "engaged": 0.0,
+        "confused": 10.09,
+        "bored": 15.03
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:26.011044",
+      "elapsed_seconds": 233.5,
+      "scores": {
+        "concentrated": 70.83,
+        "engaged": 0.0,
+        "confused": 11.03,
+        "bored": 18.61
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:27.783560",
+      "elapsed_seconds": 235.3,
+      "scores": {
+        "concentrated": 81.87,
+        "engaged": 0.0,
+        "confused": 9.73,
+        "bored": 13.45
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:29.024335",
+      "elapsed_seconds": 236.5,
+      "scores": {
+        "concentrated": 89.13,
+        "engaged": 0.02,
+        "confused": 5.84,
+        "bored": 8.03
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:30.793328",
+      "elapsed_seconds": 238.3,
+      "scores": {
+        "concentrated": 78.85,
+        "engaged": 0.27,
+        "confused": 13.1,
+        "bored": 12.65
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:32.025605",
+      "elapsed_seconds": 239.5,
+      "scores": {
+        "concentrated": 64.87,
+        "engaged": 0.05,
+        "confused": 6.52,
+        "bored": 15.38
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:33.865584",
+      "elapsed_seconds": 241.3,
+      "scores": {
+        "concentrated": 84.17,
+        "engaged": 0.02,
+        "confused": 8.46,
+        "bored": 11.78
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:35.291865",
+      "elapsed_seconds": 242.8,
+      "scores": {
+        "concentrated": 77.89,
+        "engaged": 0.96,
+        "confused": 13.98,
+        "bored": 12.25
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:36.884944",
+      "elapsed_seconds": 244.4,
+      "scores": {
+        "concentrated": 79.5,
+        "engaged": 0.67,
+        "confused": 12.95,
+        "bored": 11.54
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:38.058354",
+      "elapsed_seconds": 245.5,
+      "scores": {
+        "concentrated": 92.56,
+        "engaged": 0.0,
+        "confused": 2.81,
+        "bored": 4.73
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:39.809162",
+      "elapsed_seconds": 247.3,
+      "scores": {
+        "concentrated": 37.74,
+        "engaged": 0.13,
+        "confused": 34.03,
+        "bored": 45.06
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:41.458592",
+      "elapsed_seconds": 248.9,
+      "scores": {
+        "concentrated": 89.38,
+        "engaged": 0.0,
+        "confused": 5.32,
+        "bored": 8.48
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:42.984583",
+      "elapsed_seconds": 250.5,
+      "scores": {
+        "concentrated": 99.73,
+        "engaged": 0.16,
+        "confused": 0.09,
+        "bored": 0.13
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:43.994423",
+      "elapsed_seconds": 251.5,
+      "scores": {
+        "concentrated": 36.59,
+        "engaged": 0.0,
+        "confused": 31.61,
+        "bored": 49.25
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:46.150250",
+      "elapsed_seconds": 253.6,
+      "scores": {
+        "concentrated": 11.58,
+        "engaged": 0.0,
+        "confused": 43.25,
+        "bored": 69.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:48.545894",
+      "elapsed_seconds": 256.0,
+      "scores": {
+        "concentrated": 99.51,
+        "engaged": 0.88,
+        "confused": 0.0,
+        "bored": 0.02
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:50.341821",
+      "elapsed_seconds": 257.8,
+      "scores": {
+        "concentrated": 91.66,
+        "engaged": 16.56,
+        "confused": 0.02,
+        "bored": 0.04
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:51.450808",
+      "elapsed_seconds": 258.9,
+      "scores": {
+        "concentrated": 96.96,
+        "engaged": 6.08,
+        "confused": 0.0,
+        "bored": 0.0
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:53.261628",
+      "elapsed_seconds": 260.7,
+      "scores": {
+        "concentrated": 89.61,
+        "engaged": 0.02,
+        "confused": 5.18,
+        "bored": 8.3
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:55.090240",
+      "elapsed_seconds": 262.6,
+      "scores": {
+        "concentrated": 98.91,
+        "engaged": 1.0,
+        "confused": 0.3,
+        "bored": 0.45
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:55.939106",
+      "elapsed_seconds": 263.4,
+      "scores": {
+        "concentrated": 69.32,
+        "engaged": 0.04,
+        "confused": 12.32,
+        "bored": 17.22
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:58.068195",
+      "elapsed_seconds": 265.6,
+      "scores": {
+        "concentrated": 95.26,
+        "engaged": 0.0,
+        "confused": 1.09,
+        "bored": 2.45
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:37:59.049642",
+      "elapsed_seconds": 266.5,
+      "scores": {
+        "concentrated": 13.78,
+        "engaged": 0.21,
+        "confused": 30.57,
+        "bored": 37.12
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:00.761195",
+      "elapsed_seconds": 268.2,
+      "scores": {
+        "concentrated": 99.78,
+        "engaged": 0.15,
+        "confused": 0.1,
+        "bored": 0.08
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:01.966598",
+      "elapsed_seconds": 269.4,
+      "scores": {
+        "concentrated": 99.77,
+        "engaged": 0.18,
+        "confused": 0.1,
+        "bored": 0.06
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:03.987228",
+      "elapsed_seconds": 271.5,
+      "scores": {
+        "concentrated": 4.36,
+        "engaged": 0.04,
+        "confused": 48.86,
+        "bored": 57.08
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:05.465698",
+      "elapsed_seconds": 272.9,
+      "scores": {
+        "concentrated": 5.21,
+        "engaged": 0.1,
+        "confused": 26.97,
+        "bored": 34.7
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:07.361191",
+      "elapsed_seconds": 274.8,
+      "scores": {
+        "concentrated": 99.91,
+        "engaged": 0.03,
+        "confused": 0.05,
+        "bored": 0.03
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:08.660754",
+      "elapsed_seconds": 276.1,
+      "scores": {
+        "concentrated": 99.94,
+        "engaged": 0.03,
+        "confused": 0.04,
+        "bored": 0.01
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:09.796853",
+      "elapsed_seconds": 277.3,
+      "scores": {
+        "concentrated": 99.76,
+        "engaged": 0.01,
+        "confused": 0.16,
+        "bored": 0.11
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:11.185058",
+      "elapsed_seconds": 278.7,
+      "scores": {
+        "concentrated": 99.75,
+        "engaged": 0.01,
+        "confused": 0.18,
+        "bored": 0.11
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:13.856617",
+      "elapsed_seconds": 281.3,
+      "scores": {
+        "concentrated": 10.46,
+        "engaged": 0.03,
+        "confused": 46.4,
+        "bored": 51.52
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:16.178454",
+      "elapsed_seconds": 283.7,
+      "scores": {
+        "concentrated": 98.17,
+        "engaged": 0.01,
+        "confused": 1.2,
+        "bored": 1.01
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:17.535655",
+      "elapsed_seconds": 285.0,
+      "scores": {
+        "concentrated": 33.8,
+        "engaged": 0.05,
+        "confused": 19.58,
+        "bored": 30.08
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:18.839367",
+      "elapsed_seconds": 286.3,
+      "scores": {
+        "concentrated": 74.99,
+        "engaged": 0.01,
+        "confused": 5.65,
+        "bored": 12.05
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:21.301927",
+      "elapsed_seconds": 288.8,
+      "scores": {
+        "concentrated": 27.46,
+        "engaged": 0.06,
+        "confused": 22.07,
+        "bored": 34.24
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:21.997918",
+      "elapsed_seconds": 289.5,
+      "scores": {
+        "concentrated": 48.57,
+        "engaged": 0.06,
+        "confused": 20.2,
+        "bored": 24.36
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:23.314355",
+      "elapsed_seconds": 290.8,
+      "scores": {
+        "concentrated": 31.51,
+        "engaged": 0.1,
+        "confused": 20.63,
+        "bored": 29.72
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:25.463432",
+      "elapsed_seconds": 292.9,
+      "scores": {
+        "concentrated": 99.81,
+        "engaged": 0.03,
+        "confused": 0.14,
+        "bored": 0.06
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:27.529591",
+      "elapsed_seconds": 295.0,
+      "scores": {
+        "concentrated": 99.86,
+        "engaged": 0.14,
+        "confused": 0.06,
+        "bored": 0.02
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:29.973497",
+      "elapsed_seconds": 297.5,
+      "scores": {
+        "concentrated": 99.9,
+        "engaged": 0.04,
+        "confused": 0.06,
+        "bored": 0.03
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:31.794230",
+      "elapsed_seconds": 299.3,
+      "scores": {
+        "concentrated": 84.63,
+        "engaged": 0.01,
+        "confused": 2.82,
+        "bored": 6.99
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:33.310220",
+      "elapsed_seconds": 300.8,
+      "scores": {
+        "concentrated": 55.27,
+        "engaged": 89.37,
+        "confused": 0.02,
+        "bored": 0.03
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:35.988744",
+      "elapsed_seconds": 303.5,
+      "scores": {
+        "concentrated": 37.65,
+        "engaged": 7.86,
+        "confused": 55.61,
+        "bored": 3.13
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:37.790085",
+      "elapsed_seconds": 305.3,
+      "scores": {
+        "concentrated": 88.6,
+        "engaged": 0.45,
+        "confused": 5.91,
+        "bored": 8.4
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:39.330516",
+      "elapsed_seconds": 306.8,
+      "scores": {
+        "concentrated": 44.01,
+        "engaged": 0.02,
+        "confused": 30.24,
+        "bored": 41.17
+      }
+    },
+    {
+      "timestamp": "2026-12-25T17:38:42.347806",
+      "elapsed_seconds": 309.8,
+      "scores": {
+        "concentrated": 86.96,
+        "engaged": 9.2,
+        "confused": 4.78,
+        "bored": 5.8
+      }
+    }
+  ],
+  "summary_statistics": {
+    "avg_scores": {
+      "concentrated": 36.8,
+      "engaged": 2.54,
+      "confused": 12.8,
+      "bored": 20.52
+    },
+    "key_moments": {
+      "confusion_peaks": [],
+      "boredom_periods": []
+    }
+  }
+}
