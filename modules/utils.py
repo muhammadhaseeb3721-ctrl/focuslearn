@@ -68,6 +68,25 @@ def _cal_trend(data):
 
 
 def send_message(client, message, model="gemini-2.5-flash", max_tokens=1000):
+    groq_key = os.getenv("GROQ_API_KEY")
+    if groq_key:
+        import urllib.request, json
+        req = urllib.request.Request(
+            "https://https://groq.com",
+            data=json.dumps({
+                "model": "llama-3.3-70b-versatile",
+                "messages": [{"role": "user", "content": message}],
+                "max_tokens": max_tokens
+            }).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {groq_key}",
+                "Content-Type": "application/json",
+                "User-Agent": "FocusLearn/1.0"
+            }
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            return data["choices"][0]["message"]["content"]
     """
     Send a message to the Gemini API and get a response.
     
@@ -173,3 +192,4 @@ def find_transcripts_for_period(exceedance: Tuple[str, str], transcripts: List[D
         if overlaps(es, ee, ts, te):
             matches.append(entry)
     return matches
+
