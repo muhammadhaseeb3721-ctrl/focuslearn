@@ -606,7 +606,7 @@ def audio_to_json(audio_path):
 
 
 @app.route('/api/engagement/start', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def start_engagement():
     """Start a new engagement monitoring session"""
     try:
@@ -661,7 +661,7 @@ def start_engagement():
 
 
 @app.route('/api/engagement/current/<session_id>', methods=['GET'])
-@web_auth_required('student')
+@web_auth_required()
 def get_current_engagement(session_id):
     """Get current engagement scores for a session"""
     try:
@@ -686,7 +686,7 @@ def get_current_engagement(session_id):
 
 
 @app.route('/api/engagement/frame', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def analyze_engagement_frame():
     """Analyze a single webcam frame with the AI emotion & engagement detector."""
     try:
@@ -749,7 +749,7 @@ def analyze_engagement_frame():
 
 
 @app.route('/api/engagement/stop', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def stop_engagement():
     """Stop engagement monitoring and process audio"""
     try:
@@ -952,7 +952,7 @@ def stop_engagement():
 
 
 @app.route('/api/engagement/data/<session_id>', methods=['GET'])
-@web_auth_required('student')
+@web_auth_required()
 def get_engagement_data(session_id):
     """Get full engagement data for a session"""
     try:
@@ -1009,7 +1009,7 @@ def get_engagement_data(session_id):
 
 
 @app.route('/api/engagement/audio/<session_id>', methods=['GET'])
-@web_auth_required('student')
+@web_auth_required()
 def get_audio_file(session_id):
     """Download the audio file for a session"""
     try:
@@ -1036,7 +1036,7 @@ def get_audio_file(session_id):
 
 
 @app.route('/api/engagement/transcript/<session_id>', methods=['GET'])
-@web_auth_required('student')
+@web_auth_required()
 def get_transcript_file(session_id):
     """Download or view the transcript file for a session"""
     try:
@@ -1067,7 +1067,7 @@ def get_transcript_file(session_id):
 
 
 @app.route('/api/sentiment-timeline/<session_id>', methods=['GET'])
-@web_auth_required('student')
+@web_auth_required()
 def get_sentiment_timeline(session_id):
     """Get sentiment timeline formatted for frontend graphs"""
     try:
@@ -1212,7 +1212,7 @@ def build_offline_mcqs(transcript_data):
 
 
 @app.route('/api/lecture/summary', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def generate_lecture_summary():
     """Generate lecture summary from transcript"""
     try:
@@ -1276,7 +1276,7 @@ Transcript:
 
 
 @app.route('/api/lecture/mcqs', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def generate_mcqs():
     """Generate MCQs from engagement data and transcript"""
     try:
@@ -1482,7 +1482,7 @@ Return ONLY valid JSON with no additional text."""
 
 
 @app.route('/api/report/generate', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def generate_user_report():
     """Generate user report from engagement data and MCQ performance"""
     try:
@@ -1612,7 +1612,7 @@ MCQ Performance: {json.dumps(mcq_performance, indent=2)}
 
 
 @app.route('/api/plan/generate', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def generate_study_plan():
     """Generate study plan from engagement data and MCQ performance"""
     try:
@@ -1710,7 +1710,7 @@ def answer_with_ollama(prompt):
 
 
 @app.route('/api/lecture/question', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def answer_lecture_question():
     """Answer a student's question with Gemini, falling back to local Ollama."""
     try:
@@ -1938,7 +1938,7 @@ def logout_web_user():
 
 
 @app.route('/api/student/reports', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def save_student_report():
     data = request.get_json(silent=True) or {}
     session_id = str(data.get('session_id', '')).strip()
@@ -2038,7 +2038,7 @@ def save_student_report():
 
 
 @app.route('/api/student/reports/<session_id>', methods=['PATCH'])
-@web_auth_required('student')
+@web_auth_required()
 def update_student_report(session_id):
     data = request.get_json(silent=True) or {}
     updates = {}
@@ -2381,7 +2381,7 @@ def create_classroom():
 
 
 @app.route('/api/classrooms/join', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def join_classroom():
     data = request.get_json(silent=True) or {}
     code = str(data.get('code', '')).strip().upper()
@@ -2642,7 +2642,7 @@ def update_classroom_settings(classroom_id):
 
 
 @app.route('/api/classrooms/<classroom_id>/telemetry', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def update_classroom_telemetry(classroom_id):
     data = request.get_json(silent=True) or {}
     camera_on = data.get('camera_on')
@@ -2767,7 +2767,7 @@ def update_classroom_telemetry(classroom_id):
 
 
 @app.route('/api/classrooms/<classroom_id>/sync-report', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def sync_classroom_report(classroom_id):
     """Idempotently sync live class camera activity and attendance into Student Report."""
     data = request.get_json(silent=True) or {}
@@ -3125,7 +3125,7 @@ def classroom_live_video(classroom_id):
 
 
 @app.route('/api/classrooms/<classroom_id>/video-progress', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def update_classroom_video_progress(classroom_id):
     data = request.get_json(silent=True) or {}
     try:
@@ -3197,7 +3197,7 @@ def update_classroom_video_progress(classroom_id):
 
 
 @app.route('/api/classrooms/<classroom_id>/checkins', methods=['GET', 'POST'])
-@web_auth_required('student')
+@web_auth_required()
 def create_classroom_checkin(classroom_id):
     with get_web_database() as connection:
         classroom = classroom_is_accessible(connection, classroom_id)
@@ -3380,7 +3380,7 @@ def classroom_tasks(classroom_id):
 
 
 @app.route('/api/classrooms/<classroom_id>/tasks/<task_id>/submit', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def submit_classroom_task(classroom_id, task_id):
     data = request.get_json(silent=True) or {}
     answer = str(data.get('answer', '')).strip()
@@ -3413,7 +3413,7 @@ def submit_classroom_task(classroom_id, task_id):
 
 
 @app.route('/api/classrooms/<classroom_id>/tasks/<task_id>/reading', methods=['POST'])
-@web_auth_required('student')
+@web_auth_required()
 def update_classroom_reading(classroom_id, task_id):
     data = request.get_json(silent=True) or {}
     scrolled = data.get('scrolled', False)
