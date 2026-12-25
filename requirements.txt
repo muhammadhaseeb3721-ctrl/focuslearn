@@ -6,7 +6,7 @@ numpy>=1.24.0
 python-dotenv>=1.0.0
 speechrecognition>=3.10.0
 pydub>=0.25.1
-opencv-python>=4.8.0
+opencv-python-headless
 deepface>=0.0.79
 
 
