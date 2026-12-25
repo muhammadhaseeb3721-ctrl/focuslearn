@@ -1680,7 +1680,7 @@ Transcript Topics: {json.dumps([t.get('summary', {}).get('5_word_summary', '') f
 
 def answer_with_ollama(prompt):
     """Use a locally hosted Ollama model when Gemini is unavailable."""
-    base_url = os.getenv('OLLAMA_BASE_URL', 'http://localhost:11434').rstrip('/')
+    base_url = os.getenv('OLLAMA_BASE_URL', 'http://0.0.0.0:11434').rstrip('/')
     model = os.getenv('OLLAMA_MODEL', 'gemma4:e2b')
     payload = json.dumps({
         'model': model,
@@ -3813,5 +3813,5 @@ def serve_classroom_resource(resource_id):
 
 if __name__ == '__main__':
     print("Starting FocusLearn API Server...")
-    print("API will be available at http://localhost:8000")
+    print("API will be available at http://0.0.0.0:8000")
     app.run(host='0.0.0.0', port=int(os.getenv('PORT', 7860)), debug=os.getenv('FLASK_DEBUG') == '1')
