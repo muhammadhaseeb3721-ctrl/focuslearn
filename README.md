@@ -1,6 +1,6 @@
 ---
 title: FocusLearn API
-sdk: docker
-app_port: 7860
+sdk: gradio
+app_file: api_server.py
 ---
 
