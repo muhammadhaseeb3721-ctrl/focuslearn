@@ -7,7 +7,10 @@ from datetime import datetime
 import json
 import argparse
 from pathlib import Path
-import pyaudio
+try:
+    import pyaudio
+except ImportError:
+    pyaudio = None
 import wave
 import threading
 
