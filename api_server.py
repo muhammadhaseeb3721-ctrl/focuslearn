@@ -41,7 +41,7 @@ except ImportError:
         sys.modules['face'] = face_module
         from face import EngagementMonitor, AudioRecorder
     except ImportError:
-        print("Warning: Could not import EngagementMonitor. Some features may not work.")
+        import traceback; traceback.print_exc(); print('Warning: Could not import EngagementMonitor.')
         EngagementMonitor = None
         AudioRecorder = None
 
@@ -3862,3 +3862,4 @@ if __name__ == '__main__':
         ssr_mode=False,
         app_kwargs={'middleware': [Middleware(FlaskApiMiddleware)]}
     )
+
