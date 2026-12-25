@@ -3812,7 +3812,10 @@ def serve_classroom_resource(resource_id):
 
 
 
-# Hugging Face Gradio health UI + Flask API bridge
-import threading, gradio as gr
-threading.Thread(target=lambda: app.run(host='0.0.0.0', port=8000, debug=False), daemon=True).start()
-gr.Interface(fn=lambda x: 'FocusLearn API Running', inputs='text', outputs='text', title='FocusLearn API').launch(server_name='0.0.0.0', server_port=7860)
+
+import gradio as gr
+with gr.Blocks(title='FocusLearn API') as demo:
+    gr.Markdown('# FocusLearn Backend API is Running')
+app = gr.mount_gradio_app(app, demo, path='/gradio')
+if __name__ == '__main__':
+    app.run(host='0.0.0.0', port=7860, debug=False)
