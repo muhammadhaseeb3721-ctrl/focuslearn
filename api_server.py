@@ -3815,7 +3815,11 @@ def serve_classroom_resource(resource_id):
 
 
 
+
 import threading, httpx, gradio as gr
+from fastapi import Request
+from fastapi.responses import Response
+
 try:
     import spaces
     gpu_decorator = spaces.GPU
@@ -3834,23 +3838,24 @@ with gr.Blocks(title='FocusLearn API') as demo:
     out = gr.Textbox()
     btn.click(keep_alive, inputs=btn, outputs=out)
 
-fastapi_app = gr.routes.App.create_app(demo)
+def attach_proxy():
+    import time
+    for _ in range(30):
+        if getattr(demo, 'app', None) is not None:
+            @demo.app.api_route('/api/{path:path}', methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
+            async def proxy_api(path: str, request: Request):
+                async with httpx.AsyncClient(timeout=300.0) as client:
+                    url = 'http://127.0.0' + path
+                    if request.url.query:
+                        url += '?' + request.url.query
+                    headers = {k: v for k, v in request.headers.items() if k.lower() != 'host'}
+                    body = await request.body()
+                    resp = await client.request(request.method, url, headers=headers, content=body)
+                    return Response(content=resp.content, status_code=resp.status_code, headers=dict(resp.headers))
+            break
+        time.sleep(0.5)
 
-from fastapi import Request
-from fastapi.responses import Response
-
-@fastapi_app.api_route('/api/{path:path}', methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
-async def proxy_api(path: str, request: Request):
-    async with httpx.AsyncClient(timeout=300.0) as client:
-        url = f'http://127.0.0{path}'
-        if request.url.query:
-            url += f'?{request.url.query}'
-        headers = {k: v for k, v in request.headers.items() if k.lower() != 'host'}
-        body = await request.body()
-        resp = await client.request(request.method, url, headers=headers, content=body)
-        return Response(content=resp.content, status_code=resp.status_code, headers=dict(resp.headers))
+threading.Thread(target=attach_proxy, daemon=True).start()
 
 if __name__ == '__main__':
-    import uvicorn
-    uvicorn.run(fastapi_app, host='0.0.0.0', port=7860)
-
+    demo.launch(server_name='0.0.0.0', server_port=7860)
