@@ -3853,3 +3853,4 @@ async def proxy_api(path: str, request: Request):
 if __name__ == '__main__':
     import uvicorn
     uvicorn.run(fastapi_app, host='0.0.0.0', port=7860)
+
