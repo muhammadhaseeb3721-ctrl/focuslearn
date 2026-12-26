@@ -1795,7 +1795,7 @@ Student question:
             print(f"Gemini unavailable ({gemini_error}); Ollama fallback failed: {e}")
             return jsonify({
                 'error': (
-                    'Gemini is unavailable and the local Ollama model could not be reached. '
+                    f'Groq Error: {e} | '
                     'Make sure Ollama is running and the gemma4:e2b model is installed '
                     '(`ollama pull gemma4:e2b`), then restart the backend.'
                 )
