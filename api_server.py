@@ -1686,7 +1686,7 @@ def answer_with_ollama(prompt):
     import urllib.request, json, base64
     groq_key = os.getenv('GROQ_API_KEY')
     if groq_key:
-        'https://api.groq.com/openai/v1/chat/completions',
+        url = 'https://api.groq.com/openai/v1/chat/completions'
         req = urllib.request.Request(
             url,
             data=json.dumps({
