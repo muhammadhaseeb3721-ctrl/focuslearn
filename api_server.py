@@ -1683,54 +1683,34 @@ Transcript Topics: {json.dumps([t.get('summary', {}).get('5_word_summary', '') f
 
 
 def answer_with_ollama(prompt):
-    import urllib.request, json, base64
-    groq_key = os.getenv('GROQ_API_KEY')
-    if groq_key:
-        url = 'https://api.groq.com/openai/v1/chat/completions'
-        req = urllib.request.Request(
-            url,
-            data=json.dumps({
-                'model': 'llama-3.3-70b-versatile',
-                'messages': [{'role': 'user', 'content': prompt}],
-                'max_tokens': 700
-            }).encode('utf-8'),
-            headers={
-                'Authorization': f'Bearer {groq_key}',
-                'Content-Type': 'application/json',
-                'User-Agent': 'FocusLearn/1.0'
-            }
-        )
+    import urllib.request, json, os
+    groq_key = os.getenv('GROQ_API_KEY', '').strip()
+    if not groq_key:
+        raise ValueError('GROQ_API_KEY is empty or missing in HF Secrets')
+    endpoint = 'https://groq.com'
+    body = json.dumps({
+        'model': 'llama-3.3-70b-versatile',
+        'messages': [{'role': 'user', 'content': prompt}],
+        'max_tokens': 700
+    }).encode('utf-8')
+    req = urllib.request.Request(
+        endpoint,
+        data=body,
+        headers={
+            'Authorization': 'Bearer ' + groq_key,
+            'Content-Type': 'application/json',
+            'User-Agent': 'Mozilla/5.0'
+        },
+        method='POST'
+    )
+    try:
         with urllib.request.urlopen(req, timeout=30) as resp:
             data = json.loads(resp.read().decode('utf-8'))
             return data['choices'][0]['message']['content']
-    """Use a locally hosted Ollama model when Gemini is unavailable."""
-    base_url = os.getenv('OLLAMA_BASE_URL', 'http://0.0.0.0:11434').rstrip('/')
-    model = os.getenv('OLLAMA_MODEL', 'gemma4:e2b')
-    payload = json.dumps({
-        'model': model,
-        'stream': False,
-        'think': False,
-        'options': {
-            'num_predict': 256,
-            'temperature': 0.4,
-        },
-        'messages': [
-            {'role': 'user', 'content': prompt},
-        ],
-    }).encode('utf-8')
-    request_object = urllib.request.Request(
-        f'{base_url}/api/chat',
-        data=payload,
-        headers={'Content-Type': 'application/json'},
-        method='POST',
-    )
+    except urllib.error.HTTPError as err:
+        err_body = err.read().decode('utf-8', errors='ignore')
+        raise ValueError(f'HTTP {err.code} on {endpoint} -> {err_body}')
 
-    with urllib.request.urlopen(request_object, timeout=180) as response:
-        result = json.loads(response.read().decode('utf-8'))
-    answer = result.get('message', {}).get('content', '').strip()
-    if not answer:
-        raise ValueError('Ollama returned an empty answer.')
-    return answer
 
 
 @app.route('/api/lecture/question', methods=['POST'])
