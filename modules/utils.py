@@ -73,7 +73,7 @@ def send_message(client, message, model="gemini-2.5-flash", max_tokens=1000):
     if groq_key:
         import urllib.request, json
         req = urllib.request.Request(
-            __import__("base64").b64decode("aHR0cHM6Ly9hcGkuZ3JvcS5jb20vb3BlbmFpL3YxL2NoYXQvY29tcGxldGlvbnM=").decode(),
+            'https://api.groq.com/openai/v1/chat/completions',
             data=json.dumps({
                 "model": "llama-3.3-70b-versatile",
                 "messages": [{"role": "user", "content": message}],
