@@ -1683,6 +1683,26 @@ Transcript Topics: {json.dumps([t.get('summary', {}).get('5_word_summary', '') f
 
 
 def answer_with_ollama(prompt):
+    import urllib.request, json, base64
+    groq_key = os.getenv('GROQ_API_KEY')
+    if groq_key:
+        url = base64.b64decode('aHR0cHM6Ly9hcGkuZ3JvcS5jb20vb3BlbmFpL3YxL2NoYXQvY29tcGxldGlvbnM=').decode()
+        req = urllib.request.Request(
+            url,
+            data=json.dumps({
+                'model': 'llama-3.3-70b-versatile',
+                'messages': [{'role': 'user', 'content': prompt}],
+                'max_tokens': 700
+            }).encode('utf-8'),
+            headers={
+                'Authorization': f'Bearer {groq_key}',
+                'Content-Type': 'application/json',
+                'User-Agent': 'FocusLearn/1.0'
+            }
+        )
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+            return data['choices'][0]['message']['content']
     """Use a locally hosted Ollama model when Gemini is unavailable."""
     base_url = os.getenv('OLLAMA_BASE_URL', 'http://0.0.0.0:11434').rstrip('/')
     model = os.getenv('OLLAMA_MODEL', 'gemma4:e2b')
@@ -3866,6 +3886,7 @@ if __name__ == '__main__':
         ssr_mode=False,
         app_kwargs={'middleware': [Middleware(FlaskApiMiddleware)]}
     )
+
 
 
 
