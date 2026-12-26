@@ -75,7 +75,7 @@ def send_message(client, message, model="gemini-2.5-flash", max_tokens=1000):
         req = urllib.request.Request(
             'https://api.groq.com/openai/v1/chat/completions',
             data=json.dumps({
-                "model": "llama-3.3-70b-versatile",
+                "model": "openai/gpt-oss-120b",
                 "messages": [{"role": "user", "content": message}],
                 "max_tokens": max_tokens
             }).encode("utf-8"),
@@ -205,3 +205,4 @@ def find_transcripts_for_period(exceedance: Tuple[str, str], transcripts: List[D
 
 
 # push sync
+

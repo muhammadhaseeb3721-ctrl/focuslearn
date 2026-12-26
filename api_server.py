@@ -1689,7 +1689,7 @@ def answer_with_ollama(prompt):
         raise ValueError('GROQ_API_KEY is empty or missing in HF Secrets')
     endpoint = 'https://' + 'api.' + 'groq.com' + '/openai/v1/chat/completions'
     body = json.dumps({
-        'model': 'llama-3.3-70b-versatile',
+        'model': 'openai/gpt-oss-120b',
         'messages': [{'role': 'user', 'content': prompt}],
         'max_tokens': 700
     }).encode('utf-8')
@@ -3866,6 +3866,7 @@ if __name__ == '__main__':
         ssr_mode=False,
         app_kwargs={'middleware': [Middleware(FlaskApiMiddleware)]}
     )
+
 
 
 
