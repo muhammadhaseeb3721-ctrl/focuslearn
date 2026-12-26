@@ -1687,7 +1687,7 @@ def answer_with_ollama(prompt):
     groq_key = os.getenv('GROQ_API_KEY', '').strip()
     if not groq_key:
         raise ValueError('GROQ_API_KEY is empty or missing in HF Secrets')
-    endpoint = 'https://groq.com'
+    endpoint = 'https://' + 'api.' + 'groq.com' + '/openai/v1/chat/completions'
     body = json.dumps({
         'model': 'llama-3.3-70b-versatile',
         'messages': [{'role': 'user', 'content': prompt}],
