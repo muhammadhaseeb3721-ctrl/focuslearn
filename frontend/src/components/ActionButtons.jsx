@@ -427,6 +427,14 @@ const ActionButtons = ({ data, user, onLogout }) => {
   }
 
   const handleClose = () => {
+    try {
+      const savedReport = window.localStorage.getItem(LATEST_ENGAGEMENT_REPORT_KEY)
+      if (savedReport) setLatestEngagementReport(JSON.parse(savedReport))
+      const savedLive = window.localStorage.getItem('focuslearn-live-class-activity')
+      if (savedLive) setLiveClassActivity(JSON.parse(savedLive))
+    } catch {
+      // Ignore storage read errors
+    }
     setActiveView(null)
     onClose()
   }
@@ -648,20 +656,75 @@ const ActionButtons = ({ data, user, onLogout }) => {
     { key: 'question', icon: '💬', label: 'Ask Questions', ariaLabel: 'Open question assistant' },
     { key: 'plan', icon: '📚', label: 'Study Plan', ariaLabel: 'View study plan' },
   ]
+  const isSyncedReport = activeStudentReport.source !== 'sample-preview'
+  const snapshotEngagement = activeStudentReport.engagementScores.engaged
+  const snapshotConfusion = activeStudentReport.engagementScores.confused
+  const snapshotFocus = activeStudentReport.engagementScores.concentrated
+  const snapshotFocusOffset = Number((132 - (132 * Math.max(0, Math.min(100, snapshotFocus))) / 100).toFixed(1))
+  const snapshotLectureTitle = activeStudentReport.lectureTitle || 'Machine Learning Fundamentals'
+  const snapshotDuration = activeStudentReport.overallStats?.totalTime || '0 sec'
+  const parsedSnapshotDate = new Date(activeStudentReport.date)
+  const snapshotDateLabel = Number.isNaN(parsedSnapshotDate.getTime())
+    ? String(activeStudentReport.date || '')
+    : parsedSnapshotDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+  const reportSectionTopics = [...new Set(
+    (activeStudentReport.sections || [])
+      .map((section) => String(section.title || '').replace(/\s*—\s*Segment\s*\d+$/i, '').trim())
+      .filter(Boolean)
+  )]
   const timeline = data?.sentimentTimeline || []
-  const topics = [...new Set(timeline.map((item) => item.lectureContent).filter(Boolean))]
-  const chartPoints = timeline.map((item, index) => {
-    const valueFor = (key) => Math.max(0, Math.min(1, Number(item[key]) || 0))
-    return {
-      x: timeline.length > 1 ? 28 + (index / (timeline.length - 1)) * 944 : 500,
-      engagedY: 275 - valueFor('engaged') * 245,
-      confusedY: 275 - valueFor('confused') * 245,
-      engaged: Math.round(valueFor('engaged') * 100),
-      confused: Math.round(valueFor('confused') * 100),
-      timestamp: item.timestamp,
-      topic: item.lectureContent,
-    }
-  })
+  const sampleTopics = [...new Set(timeline.map((item) => item.lectureContent).filter(Boolean))]
+  const topics = isSyncedReport && reportSectionTopics.length ? reportSectionTopics : sampleTopics
+  const snapshotTopicsCount = isSyncedReport
+    ? Math.max(reportSectionTopics.length, activeStudentReport.sections?.length || 0)
+    : topics.length
+  const syncedSections = isSyncedReport ? (activeStudentReport.sections || []) : []
+  const chartPoints = syncedSections.length
+    ? (syncedSections.length === 1
+      ? [
+        {
+          x: 28,
+          engagedY: 275 - (syncedSections[0].metrics.engaged / 100) * 245,
+          confusedY: 275 - (syncedSections[0].metrics.confused / 100) * 245,
+          engaged: syncedSections[0].metrics.engaged,
+          confused: syncedSections[0].metrics.confused,
+          timestamp: syncedSections[0].startTime || '00:00',
+          topic: syncedSections[0].title,
+        },
+        {
+          x: 972,
+          engagedY: 275 - (syncedSections[0].metrics.engaged / 100) * 245,
+          confusedY: 275 - (syncedSections[0].metrics.confused / 100) * 245,
+          engaged: syncedSections[0].metrics.engaged,
+          confused: syncedSections[0].metrics.confused,
+          timestamp: syncedSections[0].endTime || '00:00',
+          topic: syncedSections[0].title,
+        },
+      ]
+      : syncedSections.map((section, index) => ({
+        x: 28 + (index / (syncedSections.length - 1)) * 944,
+        engagedY: 275 - (section.metrics.engaged / 100) * 245,
+        confusedY: 275 - (section.metrics.confused / 100) * 245,
+        engaged: section.metrics.engaged,
+        confused: section.metrics.confused,
+        timestamp: section.startTime || `Seg ${index + 1}`,
+        topic: section.title,
+      })))
+    : timeline.map((item, index) => {
+      const valueFor = (key) => Math.max(0, Math.min(1, Number(item[key]) || 0))
+      return {
+        x: timeline.length > 1 ? 28 + (index / (timeline.length - 1)) * 944 : 500,
+        engagedY: 275 - valueFor('engaged') * 245,
+        confusedY: 275 - valueFor('confused') * 245,
+        engaged: Math.round(valueFor('engaged') * 100),
+        confused: Math.round(valueFor('confused') * 100),
+        timestamp: item.timestamp,
+        topic: item.lectureContent,
+      }
+    })
+  const chartXLabels = syncedSections.length
+    ? syncedSections.slice(0, 5).map((section, idx) => section.startTime || `S${idx + 1}`)
+    : ['10:00', '10:20', '10:40', '11:00', '11:20']
   const engagementLine = smoothLine(chartPoints, 'engagedY')
   const confusionLine = smoothLine(chartPoints, 'confusedY')
   const engagementArea = chartPoints.length
@@ -837,53 +900,66 @@ const ActionButtons = ({ data, user, onLogout }) => {
                 onMouseMove={handleCoreMouseMove}
                 onMouseLeave={() => setCoreTilt({ x: 0, y: 0 })}
               />
-              <span className="studio-demo-pill"><span /> SAMPLE PREVIEW</span>
+              <span className="studio-demo-pill">
+                <span style={isSyncedReport ? { background: '#34d399', boxShadow: '0 0 8px #34d399' } : undefined} />
+                {isSyncedReport ? 'SYNCED REPORT' : 'SAMPLE PREVIEW'}
+              </span>
             </section>
 
             <div className="studio-section-heading">
-              <div><h2>Your learning snapshot</h2><p>A preview from the included sample lecture</p></div>
-              <span className="studio-sample-label"><span /> Demo data</span>
+              <div>
+                <h2>Your learning snapshot</h2>
+                <p>
+                  {isSyncedReport
+                    ? `Synced from your latest Student Report · ${activeStudentReport.primaryStateLabel} (${activeStudentReport.dominantEmotionLabel})`
+                    : 'A preview from the included sample lecture'}
+                </p>
+              </div>
+              <span className="studio-sample-label" style={isSyncedReport ? { color: '#34d399', borderColor: 'rgba(52, 211, 153, 0.3)', background: 'rgba(52, 211, 153, 0.1)' } : undefined}>
+                <span style={isSyncedReport ? { background: '#34d399' } : undefined} />
+                {isSyncedReport ? 'Synced with Student Report' : 'Demo data'}
+              </span>
             </div>
 
-            <section className="studio-metrics" aria-label="Sample lecture metrics">
+            <section className="studio-metrics" aria-label="Student report lecture metrics">
               <motion.article className="studio-metric-card" variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.45 }} whileHover={{ y: -6 }}>
-                <div className="studio-metric-top"><span className="studio-metric-icon metric-purple"><Activity size={17} /></span><span className="studio-metric-caption">SAMPLE AVERAGE</span></div>
-                <div className="studio-metric-value"><CountUp value={47} suffix="%" /></div>
+                <div className="studio-metric-top"><span className="studio-metric-icon metric-purple"><Activity size={17} /></span><span className="studio-metric-caption">{isSyncedReport ? 'REPORT AVERAGE' : 'SAMPLE AVERAGE'}</span></div>
+                <div className="studio-metric-value"><CountUp value={snapshotEngagement} suffix="%" /></div>
                 <div className="studio-metric-label">Engagement</div>
-                <div className="studio-meter" role="progressbar" aria-label="Engagement" aria-valuenow={47} aria-valuemin={0} aria-valuemax={100}>
-                  <motion.span className="meter-purple" initial={{ width: 0 }} animate={{ width: '47%' }} transition={{ duration: 1.2, ease: 'easeOut' }} />
+                <div className="studio-meter" role="progressbar" aria-label="Engagement" aria-valuenow={snapshotEngagement} aria-valuemin={0} aria-valuemax={100}>
+                  <motion.span className="meter-purple" initial={{ width: 0 }} animate={{ width: `${snapshotEngagement}%` }} transition={{ duration: 0.9, ease: 'easeOut' }} />
                 </div>
                 <Sparkline />
               </motion.article>
               <motion.article className="studio-metric-card" variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.45, delay: 0.08 }} whileHover={{ y: -6 }}>
-                <div className="studio-metric-top"><span className="studio-metric-icon metric-amber"><Brain size={17} /></span><span className="studio-metric-caption">SAMPLE AVERAGE</span></div>
-                <div className="studio-metric-value"><CountUp value={41} suffix="%" /></div>
+                <div className="studio-metric-top"><span className="studio-metric-icon metric-amber"><Brain size={17} /></span><span className="studio-metric-caption">{isSyncedReport ? 'REPORT AVERAGE' : 'SAMPLE AVERAGE'}</span></div>
+                <div className="studio-metric-value"><CountUp value={snapshotConfusion} suffix="%" /></div>
                 <div className="studio-metric-label">Confusion signals</div>
-                <div className="studio-meter" role="progressbar" aria-label="Confusion signals" aria-valuenow={41} aria-valuemin={0} aria-valuemax={100}>
-                  <motion.span className="meter-amber" initial={{ width: 0 }} animate={{ width: '41%' }} transition={{ duration: 1.2, ease: 'easeOut' }} />
+                <div className="studio-meter" role="progressbar" aria-label="Confusion signals" aria-valuenow={snapshotConfusion} aria-valuemin={0} aria-valuemax={100}>
+                  <motion.span className="meter-amber" initial={{ width: 0 }} animate={{ width: `${snapshotConfusion}%` }} transition={{ duration: 0.9, ease: 'easeOut' }} />
                 </div>
-                <div className="studio-metric-foot"><span className="metric-dot amber-dot" /> Signals to revisit</div>
+                <div className="studio-metric-foot"><span className="metric-dot amber-dot" /> {snapshotConfusion >= 30 ? 'Signals to revisit' : 'Low confusion level'}</div>
               </motion.article>
               <motion.article className="studio-metric-card focus-metric-card" variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.45, delay: 0.16 }} whileHover={{ y: -6 }}>
-                <div className="studio-metric-top"><span className="studio-metric-icon metric-green"><Target size={17} /></span><span className="studio-metric-caption">SAMPLE ESTIMATE</span></div>
+                <div className="studio-metric-top"><span className="studio-metric-icon metric-green"><Target size={17} /></span><span className="studio-metric-caption">{isSyncedReport ? 'CONCENTRATED' : 'SAMPLE ESTIMATE'}</span></div>
                 <div className="focus-metric-body">
-                  <div><div className="studio-metric-value"><CountUp value={83} suffix="%" /></div><div className="studio-metric-label">Focus score</div></div>
-                  <div className="focus-ring" aria-label="83 percent focus score">
-                    <svg viewBox="0 0 52 52"><circle className="focus-ring-track" cx="26" cy="26" r="21" /><motion.circle className="focus-ring-value" cx="26" cy="26" r="21" strokeDasharray="132" initial={{ strokeDashoffset: 132 }} whileInView={{ strokeDashoffset: 22.4 }} viewport={{ once: true }} transition={{ duration: 1.25, delay: 0.25 }} /></svg>
-                    <span>83</span>
+                  <div><div className="studio-metric-value"><CountUp value={snapshotFocus} suffix="%" /></div><div className="studio-metric-label">Focus score</div></div>
+                  <div className="focus-ring" aria-label={`${snapshotFocus} percent focus score`}>
+                    <svg viewBox="0 0 52 52"><circle className="focus-ring-track" cx="26" cy="26" r="21" /><motion.circle className="focus-ring-value" cx="26" cy="26" r="21" strokeDasharray="132" initial={{ strokeDashoffset: 132 }} animate={{ strokeDashoffset: snapshotFocusOffset }} transition={{ duration: 1.0, ease: 'easeOut' }} /></svg>
+                    <span>{snapshotFocus}</span>
                   </div>
                 </div>
-                <div className="studio-meter" role="progressbar" aria-label="Focus score" aria-valuenow={83} aria-valuemin={0} aria-valuemax={100}>
-                  <motion.span className="meter-green" initial={{ width: 0 }} animate={{ width: '83%' }} transition={{ duration: 1.2, ease: 'easeOut' }} />
+                <div className="studio-meter" role="progressbar" aria-label="Focus score" aria-valuenow={snapshotFocus} aria-valuemin={0} aria-valuemax={100}>
+                  <motion.span className="meter-green" initial={{ width: 0 }} animate={{ width: `${snapshotFocus}%` }} transition={{ duration: 0.9, ease: 'easeOut' }} />
                 </div>
               </motion.article>
               <motion.article className="studio-metric-card topics-metric-card" variants={{ hidden: { opacity: 0, y: 18 }, show: { opacity: 1, y: 0 } }} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.25 }} transition={{ duration: 0.45, delay: 0.24 }} whileHover={{ y: -6 }}>
-                <div className="studio-metric-top"><span className="studio-metric-icon metric-cyan"><BookOpen size={17} /></span><span className="studio-metric-caption">SAMPLE LECTURE</span></div>
-                <div className="studio-metric-value"><CountUp value={9} /><small> topics</small></div>
-                <div className="studio-metric-label">Machine Learning Fundamentals</div>
+                <div className="studio-metric-top"><span className="studio-metric-icon metric-cyan"><BookOpen size={17} /></span><span className="studio-metric-caption">{isSyncedReport ? 'LATEST LECTURE' : 'SAMPLE LECTURE'}</span></div>
+                <div className="studio-metric-value"><CountUp value={snapshotTopicsCount} /><small> {snapshotTopicsCount === 1 ? 'topic' : 'topics'}</small></div>
+                <div className="studio-metric-label">{snapshotLectureTitle}</div>
                 <div className="studio-topic-pills">
-                  {['Intro to ML', 'Supervised Learning', 'Linear Regression', 'Neural Nets'].map((topic) => (
-                    <button key={topic} onClick={() => handleButtonClick('summary')}>{topic}</button>
+                  {topics.slice(0, 4).map((topic) => (
+                    <button key={topic} onClick={() => handleButtonClick('report')}>{topic}</button>
                   ))}
                 </div>
               </motion.article>
@@ -892,8 +968,8 @@ const ActionButtons = ({ data, user, onLogout }) => {
             <section className="studio-insights-grid">
               <article className="studio-panel studio-chart-panel">
                 <div className="studio-panel-heading">
-                  <div><span className="studio-overline">ENGAGEMENT OVER TIME</span><h3>How the sample session felt</h3></div>
-                  <button className="studio-chart-filter" onClick={() => handleButtonClick('feel')}>View details <ArrowRight size={14} /></button>
+                  <div><span className="studio-overline">ENGAGEMENT OVER TIME</span><h3>{isSyncedReport ? 'How your latest session felt' : 'How the sample session felt'}</h3></div>
+                  <button className="studio-chart-filter" onClick={() => handleButtonClick('report')}>View details <ArrowRight size={14} /></button>
                 </div>
                 <div className="studio-chart-legend"><span><i className="legend-engaged" /> Engaged</span><span><i className="legend-confused" /> Confused</span></div>
                 <div className="studio-chart-wrap" onMouseLeave={() => setHoveredChartPoint(null)}>
@@ -939,24 +1015,24 @@ const ActionButtons = ({ data, user, onLogout }) => {
                     </motion.div>
                   )}
                   <div className="studio-chart-xlabels">
-                    {['10:00', '10:20', '10:40', '11:00', '11:20'].map((time) => <span key={time}>{time}</span>)}
+                    {chartXLabels.map((time, idx) => <span key={`${time}-${idx}`}>{time}</span>)}
                   </div>
                 </div>
-                <div className="studio-chart-foot"><TrendingUp size={15} /><span>Sample timeline preview · Hover the chart to inspect values.</span></div>
+                <div className="studio-chart-foot"><TrendingUp size={15} /><span>{isSyncedReport ? 'Synced Student Report timeline · Hover the chart to inspect values.' : 'Sample timeline preview · Hover the chart to inspect values.'}</span></div>
               </article>
 
               <article className="studio-panel studio-lecture-panel">
                 <div className="studio-panel-heading">
-                  <div><span className="studio-overline">RECENT LECTURE</span><h3>Machine Learning<br />Fundamentals</h3></div>
+                  <div><span className="studio-overline">RECENT LECTURE</span><h3>{snapshotLectureTitle}</h3></div>
                   <span className="studio-lecture-icon"><BookOpen size={20} /></span>
                 </div>
-                <div className="studio-lecture-meta"><span><CalendarDays size={14} /> Jan 15, 2025</span><span><Clock3 size={14} /> 80 min</span></div>
+                <div className="studio-lecture-meta"><span><CalendarDays size={14} /> {snapshotDateLabel}</span><span><Clock3 size={14} /> {snapshotDuration}</span></div>
                 <div className="studio-topic-list">
                   {topics.slice(0, 3).map((topic, index) => (
                     <div className="studio-topic-row" key={topic}><span className="studio-topic-number">0{index + 1}</span><span>{topic}</span><CheckCircle2 size={15} /></div>
                   ))}
                 </div>
-                <button className="studio-lecture-link" onClick={() => handleButtonClick('summary')}>Open sample summary <ArrowRight size={15} /></button>
+                <button className="studio-lecture-link" onClick={() => handleButtonClick(isSyncedReport ? 'report' : 'summary')}>{isSyncedReport ? 'Open full report' : 'Open sample summary'} <ArrowRight size={15} /></button>
               </article>
             </section>
 
