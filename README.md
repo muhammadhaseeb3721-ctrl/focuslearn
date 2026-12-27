@@ -39,7 +39,7 @@ app_file: api_server.py
 | :--- | :--- | :--- | :--- |
 | 1 | Muhammad Haseeb | F25605109 | Lead Developer: Architecture, Full-Stack Integration, DeepFace & MediaPipe Pipeline |
 | 2 | Hassan Abdullah | F25605130 | WebRTC Live Classroom Engine & Real-Time Signaling |
-| 3 | Abdul Manan | F25605143 | Backend API (Flask & SQLite), Auth & Faculty Passcode Security |
+| 3 | Abdul Manan | F25605148 | Backend API (Flask & SQLite), Auth & Faculty Passcode Security |
 | 4 | Hanzalah Ahmad Abbasi | F25605155 | AI Study Companion (Gemini 2.5 Flash & Ollama Summaries, MCQs & Q&A) |
 | 5 | Umar Farooq | F25605111 | Frontend UI/UX Design, Student & Teacher Analytics Dashboards |
 
