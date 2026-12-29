@@ -84,6 +84,12 @@ const WHATS_NEW_ITEMS = [
 
 const TEAM_MEMBERS = [
   {
+    name: 'Muhammad Haseeb',
+    role: 'AI Engagement & Liveness Monitoring (DeepFace & MediaPipe)',
+    initials: 'MH',
+    accent: 'amber',
+  },
+  {
     name: 'Hassan Abdullah',
     role: 'WebRTC Live Classroom Engine, Peer-to-Peer Video/Audio Rooms & Real-Time Socket Sync',
     initials: 'HA',
@@ -535,18 +541,6 @@ function WebAuthGate({ data }) {
                   <div className="fl-meta-item">
                     <small>PROJECT SUPERVISOR</small>
                     <strong>Sir Naveed Yousaf</strong>
-                  </div>
-                </div>
-
-                <div className="fl-lead-card">
-                  <span className="fl-avatar is-lead">MH</span>
-                  <div>
-                    <div className="fl-lead-title">
-                      <strong>Muhammad Haseeb</strong>
-                      <span className="fl-role-tag">Lead Developer</span>
-                      <span className="fl-roll-tag">Roll No: F25605109</span>
-                    </div>
-                    <p>System Architecture, Full-Stack Integration, AI Engagement &amp; Liveness Pipeline (DeepFace &amp; MediaPipe)</p>
                   </div>
                 </div>
 

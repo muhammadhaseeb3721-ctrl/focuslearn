@@ -853,10 +853,17 @@
   background: rgba(9, 13, 22, 0.62);
 }
 
+.fl-team-card.accent-amber .fl-avatar { background: rgba(245, 158, 11, 0.24); color: #fbbf24; }
 .fl-team-card.accent-cyan .fl-avatar { background: rgba(6, 182, 212, 0.24); color: #67e8f9; }
 .fl-team-card.accent-violet .fl-avatar { background: rgba(139, 92, 246, 0.24); color: #c4b5fd; }
 .fl-team-card.accent-emerald .fl-avatar { background: rgba(16, 185, 129, 0.24); color: #34d399; }
 .fl-team-card.accent-blue .fl-avatar { background: rgba(59, 130, 246, 0.24); color: #60a5fa; }
+
+.fl-team-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  width: calc(50% - 5px);
+  justify-self: center;
+}
 
 .fl-team-card strong {
   display: block;
@@ -1193,6 +1200,11 @@
   .fl-team-grid,
   .fl-form-row {
     grid-template-columns: 1fr;
+  }
+
+  .fl-team-card:last-child:nth-child(odd) {
+    width: 100%;
+    justify-self: stretch;
   }
 
   .fl-slide {
